@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hackathon CourtLoop · Accor</title>
+  <script type="module" crossorigin src="../assets/hackathon-CltUd7bx.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../assets/accor-gDHEbupf.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-11a6 6 0 1 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-trap" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.5-1.6L7 15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M4 11h4M16 11h4M4 17h4M16 17h4M9 4l1.5 2M15 4l-1.5 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Accor · Hackathon · Context Nexus · CourtLoop · 9 h 30 – 17 h 30</p>
+    <h1>Le hackathon <span>CourtLoop</span></h1>
+    <p class="lead">Une démonstration le matin, des groupes l'après-midi, quatre gates.</p>
+  </div>
+</header>
+<nav class="pnav" aria-label="Le hackathon"><div class="wrap" role="tablist">
+  <button type="button" role="tab" id="t-objectif" aria-controls="o-objectif" aria-selected="false" tabindex="-1">L'objectif</button><button type="button" role="tab" id="t-journee" aria-controls="o-journee" aria-selected="false" tabindex="-1">La journée</button><button type="button" role="tab" id="t-installer" aria-controls="o-installer" aria-selected="false" tabindex="-1">S'installer</button><button type="button" role="tab" id="t-regles" aria-controls="o-regles" aria-selected="false" tabindex="-1">Les règles du jeu</button><button type="button" role="tab" id="t-projet" aria-controls="o-projet" aria-selected="false" tabindex="-1">Le projet</button><button type="button" role="tab" id="t-lots" aria-controls="o-lots" aria-selected="false" tabindex="-1">Les lots</button><button type="button" role="tab" id="t-role" aria-controls="o-role" aria-selected="false" tabindex="-1">Mon rôle</button>
+</div></nav>
+
+<main id="p3">
+<div class="onglet" role="tabpanel" id="o-objectif" aria-labelledby="t-objectif" hidden>
+<div class="hero3">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Hackathon · des groupes mixtes · 9 h 30 – 17 h 30</span>
+      <h1>Faire évoluer CourtLoop, <span>de la v0.1 à la v0.2</span></h1>
+      <p class="lead3">On part de l'application qui tourne aujourd'hui. Le matin, l'animateur montre un ticket passer les gates G1 à G4, commande par commande ; l'après-midi, des groupes qui mêlent les rôles prennent leurs tickets dans le Jira CT et les font avancer ensemble.</p>
+      <div class="stats3">
+        <div><b>91</b><span>tickets à prendre au Jira CT</span></div>
+        <div><b>207</b><span>tests de l'API verts au départ</span></div>
+        <div><b>G1→G4</b><span>par ticket choisi</span></div>
+        <div><b>1</b><span>release taguée le soir</span></div>
+      </div>
+    </div>
+    <svg class="versions" viewBox="0 0 520 380" role="img" aria-label="La v0.1 réserve un court dans trois clubs, pour 60, 90 ou 120 minutes. La v0.2 porte les tickets des groupes : besoins passés en G1, specs approuvées en G2, tickets livrés en G3, flags allumés en G4.">
+      <rect class="bx3" x="10" y="20" width="200" height="340" rx="18"/>
+      <text class="t" x="34" y="66">v0.1</text>
+      <text class="s" x="34" y="92">aujourd'hui</text>
+      <g class="s"><text x="34" y="140">3 clubs pilotes</text><text x="34" y="170">agenda semaine</text><text x="34" y="200">durées 60·90·120</text><text x="34" y="230">réserver, payer</text><text x="34" y="260">conflit → 409</text><text x="34" y="290">207 tests verts</text></g>
+      <path d="M222 190h60" stroke="var(--ink-3)" stroke-width="3" fill="none"/><path d="M276 180l12 10-12 10" stroke="var(--ink-3)" stroke-width="3" fill="none"/>
+      <rect class="bx3" x="300" y="20" width="210" height="340" rx="18" style="stroke:var(--rasp)"/>
+      <text class="t" x="324" y="66">v0.2</text>
+      <text class="s" x="324" y="92">ce soir</text>
+      <g class="new">
+        <text x="324" y="122" class="s">les tickets des groupes</text>
+        <circle cx="338" cy="160" r="15" fill="var(--g1)"/><text x="327" y="165" fill="#fff" font-weight="900">G1</text><text x="362" y="165" fill="var(--ink)">besoins décidés</text>
+        <circle cx="338" cy="210" r="15" fill="var(--g2)"/><text x="327" y="215" fill="#fff" font-weight="900">G2</text><text x="362" y="215" fill="var(--ink)">specs approuvées</text>
+        <circle cx="338" cy="260" r="15" fill="var(--g3)"/><text x="327" y="265" fill="#fff" font-weight="900">G3</text><text x="362" y="265" fill="var(--ink)">tickets livrés</text>
+        <circle cx="338" cy="310" r="15" fill="var(--g4)"/><text x="327" y="315" fill="#fff" font-weight="900">G4</text><text x="362" y="315" fill="var(--ink)">flags allumés</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="objectifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ce soir, l'équipe aura</span>
+      <h2>Les objectifs de la journée</h2>
+      <p>Avant le jour J, lisez la <a href="../../../parcours/programme.html#etapes">documentation du Context Nexus</a>, à l'étape « Se projeter » du programme.</p>
+    </div>
+    <div class="stack">
+      <div class="tech"><div class="k"><i style="background:var(--rasp)">1</i>Livré la v0.2</div><p>Les tickets que chaque groupe a choisis l'après-midi dans l'onglet <a href="#lots">Les lots</a>, menés aussi loin que possible, jusqu'à <code>/deliver</code> et la fusion. Une release taguée le soir.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g2)">2</i>Passé chaque ticket par ses gates</div><p>De G1 à G4 : à chaque gate, la machine donne son avis et une personne décide, en 10 minutes au plus.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--blue)">3</i>Pratiqué le Nexus, chacun dans son rôle</div><p>La chaîne entière vue en démonstration le matin, puis pratiquée en groupe : les profils techniques construisent avec Claude Code, les profils non techniques définissent le besoin, spécifient et recettent.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g1)">4</i>Préparé la suite</div><p>Les besoins passés en G1 l'après-midi deviennent les prochains tickets à spécifier.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g4)">5</i>Mesuré sa journée</div><p>Trois chiffres en rétro : les passages de gate, les NO-GO, le temps de décision.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="onglet" role="tabpanel" id="o-journee" aria-labelledby="t-journee" hidden>
+<section id="deroule">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">9 h 30 – 17 h 30</span>
+      <h2>Le déroulé de la journée</h2>
+      <p>Les grands temps de la journée. Le détail de chacun est dans son onglet.</p>
+    </div>
+    <ol class="role-tl deroule" id="derouleList"></ol>
+  </div>
+</section>
+</div>
+<div class="onglet" role="tabpanel" id="o-installer" aria-labelledby="t-installer" hidden>
+<section class="p1" id="p1-env">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Deux parcours d'installation, selon votre usage de Claude Code</p>
+      <h2>Ce qui tourne pendant la journée</h2>
+      <p>Le central Context Nexus, le GitLab et le Jira de l'événement sont en ligne. Le central lit et commente les tickets Jira pour vous, sans compte Atlassian ; selon l'événement, les décideurs (PO, Tech Lead, PM) reçoivent en plus leur propre compte Jira, sous lequel leurs décisions comptent. L'application CourtLoop tourne sur votre poste, dans le dépôt <code>courtloop-web</code>.</p>
+    </div>
+    <div class="p1-scroll">
+      <svg class="p1-map" viewBox="0 0 1200 520" role="img" aria-label="En ligne, pour l'événement : le central Context Nexus, le GitLab de l'événement et son Jira, lu et commenté par le central. Sur le poste : Claude Code dans le dépôt courtloop-web, relié à l'instantané .nexus/ et au central, et CourtLoop lancé par mise run dev. Le compte Claude sert à la connexion de Claude Code.">
+        <defs><marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker></defs>
+        <rect x="20" y="40" width="210" height="190" rx="16" class="p1-out"/>
+        <text class="p1-h" x="40" y="78">Navigateur</text><text class="p1-s" x="40" y="104">du participant</text>
+        <text class="p1-s" x="40" y="150">webapp, GitLab,</text><text class="p1-s" x="40" y="174">liens de connexion</text>
+        <rect x="20" y="290" width="210" height="190" rx="16" class="p1-out"/>
+        <text class="p1-h" x="40" y="328">Compte Claude</text><text class="p1-s" x="40" y="354">claude.ai</text>
+        <text class="p1-s" x="40" y="400">connexion de</text><text class="p1-s" x="40" y="424">Claude Code (/login)</text>
+        <rect x="290" y="20" width="890" height="250" rx="20" class="p1-cs"/>
+        <text class="p1-lbl" x="314" y="52">EN LIGNE · l'environnement de l'événement</text>
+        <g>
+          <rect x="314" y="72" width="270" height="180" rx="14" class="p1-box" style="stroke:var(--rasp)"/>
+          <text class="p1-h" x="334" y="108">Context Nexus</text><text class="p1-port" x="334" y="134">le central</text>
+          <text class="p1-s" x="334" y="172">webapp, 6 espaces</text><text class="p1-s" x="334" y="198">MCP nexus</text><text class="p1-s" x="334" y="224">relais du Jira</text>
+        </g>
+        <g>
+          <rect x="604" y="72" width="270" height="180" rx="14" class="p1-box" style="stroke:var(--plum)"/>
+          <text class="p1-h" x="624" y="108">GitLab</text><text class="p1-port" x="624" y="134">de l'événement</text>
+          <text class="p1-s" x="624" y="172">dépôts, MR, CI</text><text class="p1-s" x="624" y="198">gate-check G2, G3</text><text class="p1-s" x="624" y="224">vitrines des équipes</text>
+        </g>
+        <g>
+          <rect x="894" y="72" width="266" height="180" rx="14" class="p1-box" style="stroke:var(--red)"/>
+          <text class="p1-h" x="914" y="108">Jira</text><text class="p1-port" x="914" y="134">de l'événement · CT</text>
+          <text class="p1-s" x="914" y="172">lu et commenté</text><text class="p1-s" x="914" y="198">par le central</text><text class="p1-s" x="914" y="224">sans compte Jira</text>
+        </g>
+        <rect x="290" y="290" width="890" height="210" rx="20" class="p1-cs"/>
+        <text class="p1-lbl" x="314" y="322">SUR VOTRE POSTE · dépôt courtloop-web</text>
+        <g>
+          <rect x="314" y="340" width="470" height="140" rx="14" class="p1-box" style="stroke:var(--blue)"/>
+          <text class="p1-h" x="334" y="376">Claude Code</text>
+          <text class="p1-s" x="334" y="410">MCP nexus-local : instantané .nexus/</text><text class="p1-s" x="334" y="436">MCP nexus : le central, et Jira par lui</text><text class="p1-s" x="334" y="462">Spec Kit et commandes du Nexus</text>
+        </g>
+        <g>
+          <rect x="804" y="340" width="356" height="140" rx="14" class="p1-box" style="stroke:var(--green)"/>
+          <text class="p1-h" x="824" y="376">CourtLoop</text><text class="p1-port" x="824" y="402">mise run dev</text>
+          <text class="p1-s" x="824" y="436">API :8000, front :5173</text><text class="p1-s" x="824" y="462">207 tests de l'API</text>
+        </g>
+        <path class="p1-arr" d="M232 130h56" marker-end="url(#p1a)"/>
+        <path class="p1-arr" d="M232 400h80" marker-end="url(#p1a)"/>
+        <path class="p1-arr p1-d" d="M450 338V256" marker-end="url(#p1a)"/>
+        <path class="p1-arr p1-d" d="M700 338V256" marker-end="url(#p1a)"/>
+      </svg>
+    </div>
+
+    <p class="p1-critere"><b>Le critère, quel que soit votre rôle :</b> vous voulez utiliser les commandes du Nexus dans Claude Code (<code>/tickets</code>, <code>/speckit-specify</code>, <code>/need</code>…) ? Lancez la commande d'installation. Ces commandes vivent dans le dépôt <code>courtloop-web</code> : elles n'existent dans Claude Code qu'une fois le dépôt cloné par l'installeur, et Claude Code ouvert dedans. Sinon, le navigateur suffit.</p>
+    <div class="p1-who">
+      <div class="p1-card"><h3>Avec Claude Code</h3><p>Profils techniques ; recommandé au Product Owner et à l'UX</p><ul><li>La commande d'installation : <code>nexus-local</code>, Claude Code branché au central, le dépôt cloné. Elle reçoit du central votre accès GitLab : rien à faire dans GitLab</li><li>Les commandes dans Claude Code : <code>/tickets</code>, <code>/ticket</code>, <code>/speckit-*</code>, <code>/need</code>, <code>/deliver</code>, les skills métier (<code>/formulate-business-intent</code>, <code>define-persona</code>)</li><li>GitLab dans le navigateur : approuver une MR (G2 pour le PO et l'UX, G3 pour les profils techniques)</li><li>La webapp du central</li></ul></div>
+      <div class="p1-card"><h3>Navigateur seul</h3><p>Product Manager, Scrum Master, et tout profil qui ne travaille pas dans Claude Code</p><ul><li>Pas de commande d'installation, donc pas de commandes dans Claude Code : leur équivalent est la webapp (<i>Pilotage › Tickets en cours</i> pour les tickets et les gates, <i>Explorer</i>, personas et référentiels métier, questions ouvertes)</li><li>GitLab dans le navigateur, si vous approuvez une MR</li><li>Jira : un compte pour le PO, le Tech Lead et le PM, selon l'événement ; Figma pour l'UX, relié au nœud dans <i>Corpus › Sources › Figma</i></li><li>Le PM décide G1 dans Jira et G4 dans le central ; le Scrum Master ne décide d'aucune gate</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="p1 alt" id="p1-avant">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Avant l'événement</p>
+      <h2>Les prérequis à préparer</h2>
+      <p>À faire chez vous, avant le jour J : l'installation du matin ne tient en 45 minutes que si ces points sont réglés. Le parcours « Navigateur seul » n'a besoin que d'un navigateur.</p>
+    </div>
+    <div class="p1-avant">
+      <div class="p1-card">
+        <h3>Claude Code</h3><p class="p1-pour">Parcours « Avec Claude Code »</p>
+        <ul>
+          <li>Déjà connecté à un autre compte ? Lancez <code>/logout</code>, puis <code>/login</code> avec le compte de l'événement. Inutile de désinstaller Claude Code.</li>
+          <li><b>À retirer impérativement</b> si elles existent chez vous (profil de shell, <code>settings.json</code>, registre Windows). Ces variables prennent le pas sur la licence de l'événement :
+            <ul class="p1-vars"><li><code>ANTHROPIC_API_KEY</code></li><li><code>ANTHROPIC_AUTH_TOKEN</code></li><li><code>ANTHROPIC_BASE_URL</code></li><li><code>CLAUDE_CODE_USE_BEDROCK</code></li><li><code>CLAUDE_CODE_USE_VERTEX</code></li></ul>
+          </li>
+        </ul>
+      </div>
+      <div class="p1-card">
+        <h3>Context Nexus</h3><p class="p1-pour">Parcours « Avec Claude Code » ; le navigateur pour tous</p>
+        <ul>
+          <li>Python 3.12 et Node 26 : <a href="https://mise.jdx.dev">mise</a> les installe aux versions du dépôt, et va plus vite.</li>
+          <li><code>uv</code></li>
+          <li><code>git</code></li>
+          <li>Attention au cache du navigateur : une page du central qui s'affiche mal ou rouvre une ancienne session se recharge sans cache, ou s'ouvre dans une fenêtre privée.</li>
+        </ul>
+      </div>
+      <div class="p1-card">
+        <h3>Réseau : Zscaler</h3><p class="p1-pour">Tous ceux qui utilisent Claude Code</p>
+        <ul>
+          <li>Si l'API Claude ne répond pas, désactivez puis réactivez Zscaler selon votre contexte réseau pour rétablir l'accès.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p1" id="p1-install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Le jour J · 9 h 30 – 10 h 15</p>
+      <h2>Installer l'environnement</h2>
+      <p>L'équipe organisatrice vous transmet les liens. L'installation se fait en trois étapes : Context Nexus, Jira, Claude ; le parcours « Navigateur seul » s'arrête après Jira. Choisissez votre parcours : la page ne montre que vos étapes. Le détail est dans la documentation du Context Nexus (procédure P3b).</p>
+    </div>
+    <div class="p1-choix" role="group" aria-label="Votre parcours d'installation">
+      <button type="button" data-parcours="t" aria-pressed="true">Avec Claude Code <small>profils techniques, PO, UX</small></button>
+      <button type="button" data-parcours="nt" aria-pressed="false">Navigateur seul <small>PM, Scrum Master</small></button>
+    </div>
+    <div class="p1-jour" id="p1Jour">
+      <h3 class="p1-etape"><span>1</span>Context Nexus</h3>
+      <ol class="p1-steps">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Accepter l'invitation.</b> Ouvrez le lien remis par l'animateur, choisissez votre identifiant et votre mot de passe (12 caractères au moins). Votre rôle dans la squad est déjà fixé : il est défini à la construction de ce lien. La page <i>Votre accès GitLab</i> s'affiche.</p>
+          <p class="p1-note">Le lien est à usage unique : une fois utilisé, il répond « déjà utilisé » (410). Votre compte existe : connectez-vous à la webapp avec votre identifiant.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Copier vos accès GitLab, tout de suite.</b> Rangez-les dans votre gestionnaire de mots de passe.</p>
+          <p class="p1-warn">La page ne les affiche qu'une seule fois.</p>
+          <div class="p1-tablebox p1-scroll"><table class="p1-acc" style="min-width:560px">
+            <thead><tr><th>Accès</th><th>À quoi il sert</th></tr></thead>
+            <tbody>
+              <tr><td>Adresse</td><td><code>https://gitlab.34-155-130-81.sslip.io</code>, le GitLab du hackathon</td></tr>
+              <tr><td>Identifiant</td><td>le même que sur le central</td></tr>
+              <tr><td>Mot de passe</td><td>seulement pour GitLab dans le navigateur : approuver une MR (la MR de spec en G2 pour le PO et l'UX, une MR de code en G3)</td></tr>
+              <tr><td>Jeton personnel <code>glpat-…</code></td><td>replié sous <i>Sans l'installeur</i> : seulement si l'installeur échoue</td></tr>
+            </tbody>
+          </table></div>
+        </div></li>
+        <li class="p1-step" data-pour="nt"><span class="p1-n"></span><div class="p1-body">
+          <p><b>La page <i>Votre accès GitLab</i>.</b> Si vous approuvez une MR (PO et UX en G2), gardez le <b>mot de passe</b> : il sert dans GitLab, depuis le navigateur. Le jeton ne vous sert pas. Sinon, rien à copier. Cochez <i>J'ai copié mon mot de passe</i> (la page l'exige), puis <b>Continuer vers Context Nexus</b> : vous voilà connecté au central, sans rien installer.</p>
+          <p class="p1-note">Sans la commande d'installation, Claude Code n'a ni <code>/tickets</code> ni <code>/speckit-*</code>. Vous les voulez ? Choisissez le parcours « Avec Claude Code » : la commande vous donne le dépôt et les commandes, sans geste dans GitLab.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Installer votre poste.</b> Copiez la commande affichée sur la page et collez-la dans un terminal (macOS, Linux, WSL) :</p>
+          <pre class="p1-code">curl -fsSL 'https://&lt;central&gt;/api/v1/poste/i/&lt;code&gt;/install.sh' | sh</pre>
+          <p>Sous Windows, dépliez <i>Sous Windows (PowerShell)</i> sur la page. Le script vérifie le paquet, l'installe, branche Claude Code, vous fait autoriser le poste dans le navigateur, puis reçoit du central l'accès GitLab du poste : rien à copier. Il propose ensuite le dépôt de votre équipe : Entrée suffit pour l'accepter. Dans le dépôt, préparez l'application : <code>mise trust</code> puis <code>mise run install</code>.</p>
+          <p class="p1-note">PO et UX : ouvrir la MR de votre spec demande le droit d'écrire dans le dépôt, donné par votre rôle à l'invitation. Si <code>git push</code> est refusé, prévenez l'animateur.</p>
+          <p class="p1-note">La commande n'est valable que quelques minutes (15) : une commande trop ancienne répond 404. <i>Installer mon poste</i>, dans la webapp, en donne une autre.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Sans l'installeur</b>, s'il échoue : dépliez <i>Sans l'installeur</i> sur la page et clonez le dépôt à la main, avec votre identifiant et le jeton de la page comme mot de passe.</p>
+          <pre class="p1-code">git clone https://gitlab.34-155-130-81.sslip.io/courtloop/courtloop-web.git
+cd courtloop-web</pre>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Continuer vers Context Nexus.</b> Cochez <i>J'ai copié mon mot de passe</i>, puis <b>Continuer vers Context Nexus</b>.</p>
+        </div></li>
+      </ol>
+
+      <h3 class="p1-etape"><span>2</span>Jira</h3>
+      <ol class="p1-steps">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Ouvrir le mail de connexion à Jira</b>, reçu sur votre adresse e-mail, et choisir votre mot de passe Atlassian.</p>
+          <p class="p1-note">Selon l'événement, seuls les décideurs le reçoivent : le Product Owner, le Tech Lead et le Product Manager, dont les décisions comptent sous leur propre compte. Sans mail, rien à faire : le central lit et commente les tickets pour vous.</p>
+        </div></li>
+      </ol>
+
+      <h3 class="p1-etape" data-pour="t"><span>3</span>Claude</h3>
+      <ol class="p1-steps" data-pour="t">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Se connecter avec le compte de l'événement.</b> Dans Claude Code, <code>/login</code> ; déjà connecté à un autre compte, <code>/logout</code> d'abord.</p>
+        </div></li>
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Brancher le central.</b> Ouvrez Claude Code dans le dépôt (<code>claude</code>, ou <code>mise exec -- claude</code>), approuvez les serveurs <code>nexus-local</code> et <code>nexus</code>, puis <code>/mcp</code> › <code>nexus</code> › <b>Authenticate</b> : le navigateur s'ouvre, connectez-vous et consentez.</p>
+        </div></li>
+      </ol>
+    </div>
+    <div class="p1-check">
+      <h3>Vous êtes prêt quand</h3>
+      <ul>
+        <li data-pour="t">Claude Code, ouvert dans le dépôt, montre <code>nexus-local</code> et <code>nexus</code> connectés dans <code>/mcp</code> ;</li>
+        <li data-pour="t"><code>mise run test</code> passe dans le dépôt ;</li>
+        <li>la webapp du central s'ouvre avec votre identifiant ;</li>
+        <li>Jira s'ouvre, si vous avez reçu le mail.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p1 alt" id="p1-aide">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">En cas de problème</p>
+      <h2>Ce qui coince, et quoi faire</h2>
+      <p>Avant d'appeler l'animateur, <code>nexus-local doctor</code> fait le tour du poste sans rien modifier : variables d'authentification de Claude Code (le fichier et la ligne, jamais la valeur), réseau vers l'API Claude, central, <code>git</code>, <code>uv</code>, <code>.mcp.json</code>.</p>
+    </div>
+    <div class="p1-tablebox p1-scroll"><table class="p1-acc p1-aide" style="min-width:640px">
+      <thead><tr><th>Symptôme</th><th>Quoi faire</th></tr></thead>
+      <tbody>
+        <tr><td>La commande d'installation répond 404</td><td>Elle est trop ancienne : <i>Installer mon poste</i>, dans la webapp, en donne une nouvelle.</td></tr>
+        <tr><td>Le lien d'invitation répond 410, « déjà utilisé »</td><td>Votre compte existe : connectez-vous à la webapp avec votre identifiant. Accès GitLab perdus : une fois connecté, ouvrez <code>https://&lt;central&gt;/api/v1/auth/gitlab</code>.</td></tr>
+        <tr><td>Claude Code n'utilise pas la licence de l'événement</td><td>Une variable des prérequis est encore posée : <code>nexus-local doctor</code> dit laquelle et où. Retirez-la, ouvrez un nouveau terminal, puis <code>/logout</code> et <code>/login</code>.</td></tr>
+        <tr><td>L'API Claude ne répond pas</td><td>Désactivez puis réactivez Zscaler ; <code>nexus-local doctor</code> teste le réseau vers l'API, étape par étape.</td></tr>
+        <tr><td>L'installeur échoue</td><td>Clonez le dépôt à la main (<i>Sans l'installeur</i>), avec le jeton GitLab de la page.</td></tr>
+        <tr><td><code>nexus</code> n'est pas connecté dans <code>/mcp</code></td><td><code>/mcp</code> › <code>nexus</code> › <b>Authenticate</b>, puis connectez-vous et consentez dans le navigateur.</td></tr>
+        <tr><td>« Poste non connecté au central »</td><td><code>nexus-local --repo . login</code>.</td></tr>
+        <tr><td>GitLab refuse l'accès plus tard dans la journée</td><td>Le jeton du poste a expiré : relancez <code>nexus-local setup</code>.</td></tr>
+        <tr><td>Une page du central s'affiche mal</td><td>Rechargez sans cache, ou ouvrez une fenêtre privée.</td></tr>
+        <tr><td><code>/tickets</code> ou <code>/speckit-specify</code> inconnus dans Claude Code</td><td>Claude Code n'est pas ouvert dans le dépôt cloné, ou l'installation n'a pas été faite : lancez la commande d'installation, puis <code>claude</code> dans <code>courtloop-web</code>.</td></tr>
+        <tr><td>Pas de mail Jira</td><td>Normal si vous n'êtes ni PO, ni Tech Lead, ni PM : le central lit et commente les tickets pour vous. Sinon, prévenez l'animateur.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</div>
+<div class="onglet" role="tabpanel" id="o-regles" aria-labelledby="t-regles" hidden>
+<div class="part2">
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Le programme à 360°</p>
+      <h2>Un projet, toute la plateforme</h2>
+      <p>Le trajet de chaque lot, de G1 à G4, avec ce que le central apporte à chaque étape et qui agit.</p>
+    </div>
+
+    <div class="stage" id="stage360">
+      <div class="bar">
+        <span class="bt">Le programme à 360°</span>
+        <button type="button" class="btn ghost sm" id="prev" aria-label="Étape précédente">Précédent</button>
+        <button type="button" class="btn primary sm" id="next">Présenter</button>
+        <button type="button" class="btn ghost sm" id="all">Tout afficher</button>
+        <button type="button" class="btn ghost sm fs" data-stage="stage360">Plein écran</button>
+      </div>
+      <div class="canvas">
+        <svg class="map2" id="map" viewBox="0 0 1600 900" role="img" aria-label="Schéma à 360° : le central en haut, le trajet du besoin au milieu de G1 à G4, les rôles en bas, et la boucle vers le besoin suivant">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahd"/></marker>
+            <linearGradient id="zk2" x1="0" x2="1"><stop offset="0" stop-color="#1a2257"/><stop offset="1" stop-color="#2e3f8f"/></linearGradient>
+          </defs>
+
+          <!-- Libellés des bandes -->
+          <text class="lane-t" x="40" y="412">Le trajet</text>
+          <text class="lane-t" x="40" y="440">du besoin</text>
+          <text class="lane-t" x="40" y="664">Qui agit</text>
+          <text class="lane-s" x="40" y="690">plein : mène</text>
+          <text class="lane-s" x="40" y="710">contour : aide</text>
+          <circle cx="46" cy="734" r="6" class="dot-t"/><text class="lane-s" x="58" y="739">technique</text>
+          <circle cx="46" cy="756" r="6" class="dot-b"/><text class="lane-s" x="58" y="761">non technique</text>
+
+          <!-- Étape 1 : la plateforme -->
+          <g class="st" data-s="1">
+            <rect class="box" x="30" y="70" width="200" height="170" rx="16"/>
+            <text class="h" x="50" y="102">Sources</text>
+            <g class="src"><rect x="46" y="118" width="84" height="30" rx="8"/><text x="88" y="138">Confluence</text></g>
+            <g class="src"><rect x="136" y="118" width="80" height="30" rx="8"/><text x="176" y="138">Jira</text></g>
+            <g class="src"><rect x="46" y="156" width="84" height="30" rx="8"/><text x="88" y="176">Code</text></g>
+            <g class="src fig"><rect x="136" y="156" width="80" height="30" rx="8"/><text x="176" y="176">Figma</text></g>
+            <text class="small" x="50" y="220">lues, jamais modifiées</text>
+            <line class="ln" x1="232" y1="155" x2="256" y2="155" marker-end="url(#ah)"/>
+
+            <rect class="box" x="260" y="60" width="1304" height="180" rx="18"/>
+            <path d="M260 78 a18 18 0 0 1 18 -18 h1268 a18 18 0 0 1 18 18 v28 h-1304z" fill="url(#zk2)"/>
+            <text class="hw" x="282" y="92">Context Nexus · le central</text>
+            <text class="hw2" x="1544" y="92">lit, aide, consigne · n'écrit jamais chez vous</text>
+            <g class="cell"><rect x="276" y="118" width="324" height="108" rx="12"/><text class="ch" x="296" y="150">Explorer</text><text class="cl" x="296" y="178">Interroger l'existant,</text><text class="cl" x="296" y="200">personas, OKR, capacités</text></g>
+            <g class="cell"><rect x="616" y="118" width="300" height="108" rx="12"/><text class="ch" x="636" y="150">Règles</text><text class="cl" x="636" y="178">Grille de spécification,</text><text class="cl" x="636" y="200">gates, design system</text></g>
+            <g class="cell"><rect x="932" y="118" width="300" height="108" rx="12"/><text class="ch" x="952" y="150">Instantané .nexus/</text><text class="cl" x="952" y="178">Projeté dans le dépôt :</text><text class="cl" x="952" y="200">brief et contrôles de code</text></g>
+            <g class="cell"><rect x="1248" y="118" width="300" height="108" rx="12"/><text class="ch" x="1268" y="150">Passages · Pilotage</text><text class="cl" x="1268" y="178">Décisions lues et tracées,</text><text class="cl" x="1268" y="200">audit, indicateurs</text></g>
+          </g>
+
+          <!-- Étape 2 : Besoin, G1 -->
+          <g class="st" data-s="2">
+            <line class="cn" x1="378" y1="228" x2="378" y2="296" marker-end="url(#ah)"/><g class="pill"><rect x="324" y="250" width="108" height="26" rx="13"/><text x="378" y="268">l'existant</text></g>
+            <rect class="card" x="260" y="300" width="236" height="260" rx="16"/>
+            <rect class="ill" x="308" y="322" width="140" height="94" rx="10"/><rect x="308" y="322" width="140" height="26" rx="10" class="tk-h"/><text class="tk" x="378" y="340">CT-601</text>
+            <rect class="bar1" x="322" y="360" width="112" height="8" rx="4"/><rect class="bar1" x="322" y="378" width="90" height="8" rx="4"/><rect class="bar1" x="322" y="396" width="100" height="8" rx="4"/>
+            <text class="ct" x="280" y="456">Besoin</text>
+            <text class="cd" x="280" y="484">Le PO écrit le besoin</text><text class="cd" x="280" y="506">et ses critères</text>
+            <g class="tool"><rect x="280" y="522" width="96" height="26" rx="7"/><text x="328" y="540">/gate g1</text></g>
+            <line class="ln" x1="498" y1="430" x2="512" y2="430"/>
+            <polygon class="gate g1" points="541,402 569,430 541,458 513,430"/><text class="gt" x="541" y="436">G1</text>
+            <text class="gd" x="541" y="482">PM</text><text class="gd2" x="541" y="500">Jira</text>
+          </g>
+
+          <!-- Étape 3 : Spec, G2 -->
+          <g class="st" data-s="3">
+            <line class="ln" x1="570" y1="430" x2="584" y2="430" marker-end="url(#ah)"/>
+            <line class="cn" x1="704" y1="228" x2="704" y2="296" marker-end="url(#ah)"/><g class="pill"><rect x="656" y="250" width="96" height="26" rx="13"/><text x="704" y="268">règles</text></g>
+            <rect class="card" x="586" y="300" width="236" height="260" rx="16"/>
+            <rect class="ill" x="620" y="322" width="84" height="94" rx="8"/><rect class="bar1" x="632" y="340" width="60" height="7" rx="3"/><rect class="bar1" x="632" y="356" width="48" height="7" rx="3"/><rect class="bar1" x="632" y="372" width="56" height="7" rx="3"/><rect class="bar1" x="632" y="388" width="40" height="7" rx="3"/>
+            <rect class="frm" x="712" y="336" width="80" height="80" rx="8"/><circle class="frm-s" cx="734" cy="358" r="9"/><rect class="frm-s" x="726" y="378" width="54" height="10" rx="4"/><rect class="frm-s" x="726" y="394" width="38" height="10" rx="4"/>
+            <text class="ct" x="606" y="456">Spec</text>
+            <text class="cd" x="606" y="484">Assertions, maquettes</text><text class="cd" x="606" y="506">épinglées, contrat d'API</text>
+            <g class="tool"><rect x="606" y="522" width="110" height="26" rx="7"/><text x="661" y="540">MR de spec</text></g>
+            <line class="ln" x1="824" y1="430" x2="838" y2="430"/>
+            <polygon class="gate g2" points="867,402 895,430 867,458 839,430"/><text class="gt" x="867" y="436">G2</text>
+            <text class="gd" x="867" y="482">PO · UX</text><text class="gd2" x="867" y="500">Tech Lead</text>
+          </g>
+
+          <!-- Étape 4 : Code, G3 -->
+          <g class="st" data-s="4">
+            <line class="ln" x1="896" y1="430" x2="910" y2="430" marker-end="url(#ah)"/>
+            <line class="cn" x1="1030" y1="228" x2="1030" y2="296" marker-end="url(#ah)"/><g class="pill"><rect x="982" y="250" width="96" height="26" rx="13"/><text x="1030" y="268">brief</text></g>
+            <rect class="card" x="912" y="300" width="236" height="260" rx="16"/>
+            <rect class="term-bg" x="940" y="322" width="180" height="94" rx="10"/>
+            <text class="tm" x="954" y="350">› /ticket CT-625</text><text class="tm" x="954" y="374">› /implement</text><text class="tm" x="954" y="398">› /deliver</text>
+            <text class="ct" x="932" y="456">Code</text>
+            <text class="cd" x="932" y="484">Claude Code implémente</text><text class="cd" x="932" y="506">et livre la MR</text>
+            <g class="tool"><rect x="932" y="522" width="104" height="26" rx="7"/><text x="984" y="540">MR + CI</text></g>
+            <line class="ln" x1="1150" y1="430" x2="1164" y2="430"/>
+            <polygon class="gate g3" points="1193,402 1221,430 1193,458 1165,430"/><text class="gt" x="1193" y="436">G3</text>
+            <text class="gd" x="1193" y="482">QA</text><text class="gd2" x="1193" y="500">un dev</text>
+          </g>
+
+          <!-- Étape 5 : En ligne, G4 -->
+          <g class="st" data-s="5">
+            <line class="ln" x1="1222" y1="430" x2="1236" y2="430" marker-end="url(#ah)"/>
+            <line class="cn" x1="1356" y1="296" x2="1356" y2="230" marker-end="url(#ah)"/><g class="pill"><rect x="1290" y="250" width="132" height="26" rx="13"/><text x="1356" y="268">décisions lues</text></g>
+            <rect class="card" x="1238" y="300" width="236" height="260" rx="16"/>
+            <rect class="tog" x="1268" y="330" width="58" height="30" rx="15"/><circle cx="1310" cy="345" r="11" fill="#fff"/><text class="cd" x="1338" y="351">flag allumé</text>
+            <polyline class="spark" points="1268,408 1298,402 1328,404 1358,390 1388,384 1418,374 1446,364"/>
+            <text class="ct" x="1258" y="456">En ligne</text>
+            <text class="cd" x="1258" y="484">Flags, traces, métriques,</text><text class="cd" x="1258" y="506">indicateur de G1</text>
+            <g class="tool"><rect x="1258" y="522" width="112" height="26" rx="7"/><text x="1314" y="540">dossier G4</text></g>
+            <line class="ln" x1="1476" y1="430" x2="1490" y2="430"/>
+            <polygon class="gate g4" points="1519,402 1547,430 1519,458 1491,430"/><text class="gt" x="1519" y="436">G4</text>
+            <text class="gd" x="1519" y="482">QA</text><text class="gd2" x="1519" y="500">Tech Lead</text>
+          </g>
+
+          <!-- Rôles (posés par le script) -->
+          <g id="roleChips"></g>
+
+          <!-- Étape 6 : le tempo et la boucle -->
+          <g class="st" data-s="6">
+            <rect class="smbar" x="260" y="772" width="1304" height="40" rx="20"/>
+            <text class="smt" x="912" y="798">Scrum Master · tempo, obstacles, Definition of Ready (G2) et Definition of Done (G3)</text>
+            <path class="loop" d="M1519 514 V 858 H 240 V 430 H 254" marker-end="url(#ah)"/>
+            <g class="pill soft"><rect x="652" y="844" width="520" height="28" rx="14"/><text x="912" y="863">Les indicateurs observés ouvrent le besoin suivant</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="caption" id="cap360" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="missions" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Les quatre missions</p>
+      <h2>Quatre gates, quatre missions</h2>
+      <p>Chaque lot passe les quatre missions. Chacune finit par une décision humaine en 10 minutes au plus. Un NO-GO qui nomme son critère vaut mieux qu'un GO par gentillesse.</p>
+    </div>
+    <div class="missions" id="missionList"></div>
+  </div>
+</section>
+
+</div>
+</div>
+<div class="onglet" role="tabpanel" id="o-projet" aria-labelledby="t-projet" hidden>
+<section id="projet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Le dépôt courtloop-web · ce que vous clonez</span>
+      <h2>Le projet</h2>
+      <p>CourtLoop réserve un court de tennis dans un club : choisir un club, un court, un créneau dans un agenda de la semaine, voir le prix TTC avant de s'engager, payer, retrouver ses réservations. Tout le hackathon se passe dans un seul dépôt, <code>courtloop-web</code> : l'API en Python et le front en React. Les données sont fictives.</p>
+    </div>
+
+    <div class="pj-stack">
+      <article class="pj-card"><span class="pj-k" style="background:var(--g3)">Back</span><h3>Python 3.12, sans dépendance</h3><p>La bibliothèque standard seulement. <code>back/app.py</code> porte le domaine (clubs, courts, disponibilités, retenues, réservations, heure de Paris) ; <code>back/server.py</code> l'expose en HTTP sous <code>/v1</code>.</p><p class="pj-n"><b>207</b> tests pytest</p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g2)">Front</span><h3>React 19, Vite, Tailwind CSS 4</h3><p>React Router (routage par hash), un écran par fichier dans <code>front/src/pages/</code>, l'agenda dans <code>WeekGrid.jsx</code>. Couleurs par les seuls jetons de <code>front/styles/tokens.css</code>, contrastes WCAG AA vérifiés par un test.</p><p class="pj-n"><b>Vitest</b> et Testing Library</p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g1)">Données</span><h3>Trois clubs, sept courts</h3><p><code>club-demo-01</code> à <code>03</code>, écrits dans le code. Les réservations sont gardées dans <code>back/data/bookings.json</code>, créé au premier démarrage depuis <code>seed.json</code> ; les retenues restent en mémoire. Le paiement est simulé (jeton <code>tok_demo</code>).</p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g4)">Outils</span><h3>mise, aux versions de la CI</h3><p><code>mise.toml</code> installe Python 3.12 (dans <code>.venv</code>) et Node 26. Les contrôles de code du Nexus lancent <code>python -m pytest -q</code> : ouvrez Claude Code avec mise activé, ou par <code>mise exec -- claude</code>.</p></article>
+    </div>
+
+    <div class="pj-grid">
+      <div class="pj-bloc">
+        <h3>Les commandes</h3>
+        <table class="pj-t">
+          <tbody>
+            <tr><td><code>mise trust</code> puis <code>mise run install</code></td><td>Une fois : Python et pytest, Node et les dépendances du front</td></tr>
+            <tr><td><code>mise run dev</code></td><td>API sur <code>http://127.0.0.1:8000</code>, front sur <code>http://localhost:5173</code> (Vite redirige <code>/v1</code> vers l'API)</td></tr>
+            <tr><td><code>mise run test</code></td><td>pytest (back), puis vitest (front) ; <code>test:back</code> ou <code>test:front</code> pour une seule partie</td></tr>
+            <tr><td><code>mise run build</code></td><td>Build de production du front (<code>front/dist</code>)</td></tr>
+            <tr><td><code>mise run reset-data</code></td><td>Efface les réservations, qui repartent du seed au démarrage suivant</td></tr>
+            <tr><td><code>mise tasks</code></td><td>Toutes les tâches</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pj-bloc">
+        <h3>Le dépôt</h3>
+<pre class="pj-arbre"><b>back/</b>          app.py (domaine), server.py (API /v1), tests
+  data/        seed.json, bookings.json (ignoré par Git)
+<b>front/</b>         React : src/pages, src/components,
+               styles/tokens.css
+<b>contracts/</b>     booking-api-v1.yaml (contrat OpenAPI)
+.gitlab-ci.yml tests, build, SonarQube, KICS, gate-check
+Dockerfile     image analysée par KICS
+mise.toml      versions et tâches
+DEMARRER.md    premiers pas du participant
+<i>posé par le Nexus</i>
+<b>.nexus/</b>        instantané signé : règles, contexte, gates
+<b>.specify/</b>      Spec Kit : constitution, gabarit de spec,
+               capacité « as-is » du dépôt
+.claude/       commandes /speckit-*, /ticket, /deliver…
+.mcp.json      serveurs nexus-local et nexus (central)</pre>
+      </div>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>Les règles du domaine, telles que le code les tient aujourd'hui</h3>
+      <ul class="pj-regles">
+        <li><b>Créneaux</b> par demi-heure, de 08:00 à 22:00, tous les clubs, tous les jours ; durées de 60, 90 ou 120 minutes.</li>
+        <li><b>Retenue</b> de 8 minutes avant de payer (<code>POST /v1/holds</code>) ; « Modifier » la libère.</li>
+        <li><b>Conflit</b> : un créneau pris entre-temps répond <code>409 SLOT_TAKEN</code>.</li>
+        <li><b>Idempotence</b> : retenue et réservation exigent un en-tête <code>Idempotency-Key</code> ; un second envoi ne réserve pas deux fois.</li>
+        <li><b>Heure du club</b> : <code>Europe/Paris</code> ; le changement d'heure reste un cas à traiter (CT-210).</li>
+        <li><b>Joueur anonyme</b> : un identifiant créé par le navigateur (<code>localStorage</code>), envoyé en <code>X-Player-Id</code>. Ni nom, ni email, ni téléphone.</li>
+        <li><b>Erreurs</b> au format <code>{code, message, correlationId}</code>.</li>
+      </ul>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>L'API <code>/v1</code></h3>
+      <table class="pj-t pj-api">
+        <thead><tr><th>Méthode</th><th>Route</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/v1/courts</code></td><td>Tous les courts : club, adresse, surface, accessibilité, prix TTC de l'heure</td></tr>
+          <tr><td>GET</td><td><code>/v1/courts/{courtId}/availability</code></td><td>Créneaux libres jour par jour (<code>from</code>, <code>days</code> de 1 à 14, <code>durationMinutes</code>) ; avec <code>X-Player-Id</code>, les réservations du joueur</td></tr>
+          <tr><td>POST</td><td><code>/v1/holds</code></td><td>Retenir un créneau 8 minutes</td></tr>
+          <tr><td>GET · DELETE</td><td><code>/v1/holds/{holdId}</code></td><td>Lire, libérer une retenue</td></tr>
+          <tr><td>POST</td><td><code>/v1/bookings</code></td><td>Réserver et payer une retenue</td></tr>
+          <tr><td>GET</td><td><code>/v1/bookings/{bookingId}</code></td><td>Lire une réservation</td></tr>
+          <tr><td>GET</td><td><code>/v1/me/bookings</code></td><td>Réservations à venir du joueur (<code>X-Player-Id</code> obligatoire)</td></tr>
+          <tr><td>GET</td><td><code>/v1/clubs</code>, <code>/v1/clubs/{clubId}</code>…</td><td>Routes historiques par club, que le front n'utilise plus</td></tr>
+        </tbody>
+      </table>
+      <p class="pj-note">Le contrat <code>contracts/booking-api-v1.yaml</code> décrit aussi l'annulation selon la politique du club (<code>POST /v1/bookings/{bookingId}/cancellation</code>) : l'API ne l'implémente pas encore, elle annule par <code>DELETE</code>. C'est un écart connu, porté par CT-107.</p>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>La CI d'une merge request</h3>
+      <p class="pj-note"><code>main</code> est protégée : poussez une branche et ouvrez une merge request (<code>/deliver</code> le fait). C'est elle qui lance le pipeline.</p>
+      <ol class="pj-ci">
+        <li><b>unit</b><span>pytest et couverture du back</span></li>
+        <li><b>front-unit</b><span>vitest, rapport JUnit</span></li>
+        <li><b>front-build</b><span>build Vite</span></li>
+        <li><b>sonarqube</b><span>porte qualité, bloquante</span></li>
+        <li><b>checkmarx-kics</b><span>Dockerfile, rouge sur un constat HIGH</span></li>
+        <li class="gate"><b>gate-check</b><span>G2 puis G3, par le Nexus : lit la MR, ses approbations et les jobs, n'écrit rien dans GitLab</span></li>
+      </ol>
+      <p class="pj-note">Après une fusion sur <code>main</code>, le job <b>pages</b> publie la vitrine de l'équipe.</p>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>Ce que le Nexus a posé dans le dépôt</h3>
+      <ul class="pj-regles">
+        <li><b><code>.nexus/</code></b> : l'instantané du projet, signé par le central : règles résolues, contexte de l'équipe (contrats, métier), configuration des gates et composant de CI <code>gate-check</code>. Ne le modifiez pas : un instantané retouché ne donne jamais de GO, et Claude Code n'a pas le droit d'y écrire.</li>
+        <li><b><code>.specify/</code></b> : Spec Kit, déjà initialisé. La constitution de l'équipe, le gabarit de spec qui contient ce que G2 vérifie (critères <code>CA-nn</code>, exigences chiffrées) et la spec « as-is » de la capacité du dépôt : ce que le code fait aujourd'hui, preuves à l'appui. Lisez-la avant de planifier.</li>
+        <li><b>Les contrôles de code</b> : <code>run_checks</code> (ou <code>/implement</code>, qui les enchaîne) lance les tests et le contrôle <code>design-tokens</code>, qui signale couleurs et polices codées en dur.</li>
+        <li><b><code>.mcp.json</code></b> : deux serveurs à approuver dans Claude Code, <code>nexus-local</code> (l'instantané, sur le poste) et <code>nexus</code> (le central, <code>/mcp</code> › Authenticate).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+<div class="onglet" role="tabpanel" id="o-lots" aria-labelledby="t-lots" hidden>
+<section id="lots" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Tout le Jira CT · rangé par gate</span>
+      <h2>Choisir son lot</h2>
+      <p>Chaque ticket du Jira CT est rangé sous la gate qu'il fait passer en premier : les besoins sous G1, les stories à spécifier sous G2, le code à livrer sous G3, la mise en service sous G4. Choisissez un ticket : la page donne ses critères, ce que <code>/ticket</code> signalera, ce qu'il attend, puis le parcours, commande par commande, jusqu'à <code>/deliver</code> et la décision qui suit.</p>
+      <ul class="regles-choix">
+        <li><b>Un ou deux tickets par groupe, choisis à 13 h 30.</b> Notez-les au tableau du Scrum Master ; un ticket « prêt » ou de la voie courte (G3) se livre dans l'après-midi, une story (G2) passe d'abord par sa spec.</li>
+        <li><b>Rien qui attende un ticket non terminé.</b> Évitez les tickets marqués « attend » dans la liste : leur livraison suit celle d'un autre ticket.</li>
+        <li><b>Des fichiers distincts.</b> Le Tech Lead arbitre entre les groupes les choix qui touchent les mêmes fichiers et fixe l'ordre des fusions.</li>
+        <li><b>Un groupe mêle les profils</b> : il peut partir d'un besoin (G1), d'une story (G2) ou d'un ticket prêt (G3), choisis par leur valeur ; un ticket de mise en service (G4) se joue sur table.</li>
+      </ul>
+    </div>
+    <div class="catalogue" id="catalogue"></div>
+  </div>
+</section>
+</div>
+<div class="onglet" role="tabpanel" id="o-role" aria-labelledby="t-role" hidden>
+<section id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Fiches de rôle</p>
+      <h2>Mon rôle dans le Context Nexus</h2>
+      <p>Ce que le Nexus attend de votre rôle : où vous travaillez, le rôle à avoir, ce que vous faites et décidez à chaque gate, et vos procédures dans le <a href="../context-nexus/guide/">guide Context Nexus</a>. Le déroulé de la journée est dans l'onglet <a href="#deroule">La journée</a>. Choisissez votre rôle.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="role-card" role="tabpanel" id="rolePanel"></div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Programme de formations IA Accor, avec Zenika. CourtLoop est un scénario fictif de Context Nexus : personnes, clubs et tickets sont synthétiques.</div></footer>
+</body>
+</html>

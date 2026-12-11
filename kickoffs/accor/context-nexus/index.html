@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Découvrir le Context Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Red+Hat+Display:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{--nuit:#050033;--or:#9c6d36;--or-fonce:#7f5527;--or-clair:#c9a46e;--bg:#fff;--bg-alt:#f8f6f2;--surface:#fff;--surface-2:#f5f2ec;--warm-soft:#f6f0e7;--ink:#050033;--text-2:#4b4870;--text-3:#8a88a3;--line:#0500331f;--divider:#0500331a;--brand-soft:#9c6d361a;--go:#2f7a4f;--go-soft:#e6f1ea;--nogo:#a63d2a;--nogo-soft:#f7e6e1;--code-bg:#050033;--code-fg:#f4f1ea;--f-titre:"Red Hat Display","Montserrat",ui-sans-serif,system-ui,sans-serif;--f-texte:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace}@media (prefers-color-scheme:dark){:root{--or:#d1ad78;--or-fonce:#d8b483;--bg:#050026;--bg-alt:#0b0930;--surface:#0d0b33;--surface-2:#16143f;--warm-soft:#c9a46e1f;--ink:#f4f1ea;--text-2:#b9b5cc;--text-3:#8682a3;--line:#ffffff1a;--divider:#ffffff1a;--brand-soft:#c9a46e24;--go:#7cc79b;--go-soft:#7cc79b1f;--nogo:#ee9a86;--nogo-soft:#ee9a861f;--code-bg:#02001a;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--f-texte);margin:0}a{color:var(--or);text-underline-offset:3px}:focus-visible{outline:2px solid var(--or);outline-offset:3px}h1,h2,h3,h4{font-family:var(--f-titre);text-wrap:balance;margin:0;line-height:1.2}p{margin:0}code{font-family:var(--f-mono);background:var(--surface-2);white-space:nowrap;border-radius:2px;padding:.12em .4em;font-size:.85em}.cap{font-family:var(--f-texte);letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-size:12.5px;font-weight:700}.wrap{max-width:1040px;margin:0 auto;padding:0 24px}@media (width<=560px){.wrap{padding:0 16px}}[hidden]{display:none!important}.top{background:var(--bg);border-bottom:1px solid var(--divider)}.top .wrap{align-items:center;gap:18px;height:60px;display:flex}.top .brand{letter-spacing:.04em;color:var(--ink);white-space:nowrap;font-size:15px;font-weight:600;text-decoration:none}.top .guide{letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap;margin-left:auto;font-size:13px;font-weight:500;text-decoration:none}.top .guide:hover{color:var(--or)}.hero{background:radial-gradient(ellipse 60% 80% at 50% 0%,#c9a46e29,transparent 70%),var(--nuit);color:#fff;text-align:center;padding:54px 0 40px}.hero .cap{color:var(--or-clair)}.hero h1{letter-spacing:-.01em;max-width:20ch;margin:14px auto 12px;font-size:clamp(32px,5vw,52px);font-weight:300}.hero .lede{color:#ffffffc2;max-width:56ch;margin:0 auto;font-size:16.5px}.roles{flex-wrap:wrap;justify-content:center;gap:8px;display:flex}.rbtn{font:600 13px var(--f-texte);letter-spacing:.06em;color:#fff;cursor:pointer;background:0 0;border:1px solid #fff6;padding:9px 16px}.rbtn:hover{border-color:#fff}.rbtn[aria-pressed=true]{background:var(--or-clair);border-color:var(--or-clair);color:var(--nuit)}.proto{letter-spacing:.08em;text-transform:uppercase;color:var(--or-clair);border:1px solid #c9a46e80;border-radius:999px;margin-top:22px;padding:2px 11px;font-size:11px;font-weight:600;display:inline-block}.maintabs{z-index:20;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0}.maintabs .wrap{display:flex}.topr{align-items:center;gap:22px;margin-left:auto;display:flex}.role-top{align-items:center;gap:10px;min-width:0;display:flex}.role-top[hidden]{display:none}.role-top .av{width:30px;height:30px;font-size:10.5px}.role-top-nom{color:var(--ink);white-space:nowrap;font-size:14px;font-weight:600}.role-top-chg{font:600 12px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;color:var(--or);border:1px solid var(--or);cursor:pointer;background:0 0;padding:5px 10px}.role-top-chg:hover{background:var(--or);color:#fff}.mtabs{scrollbar-width:none;flex:1;gap:2px;min-width:0;display:flex;overflow-x:auto}.mtab{font:700 13px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);cursor:pointer;white-space:nowrap;background:0 0;border:0;align-items:baseline;gap:8px;padding:18px 14px 16px;display:flex;box-shadow:inset 0 -2px #0000}.mtab .n{font:400 12px var(--f-mono);color:var(--text-3)}.mtab:hover{color:var(--ink)}.mtab[aria-selected=true]{color:var(--or);box-shadow:inset 0 -2px 0 var(--or)}.mtab[aria-selected=true] .n{color:var(--or)}.mpanel{min-height:60vh;padding:46px 0 30px}.mtab .sm{display:none}@media (width<=640px){.maintabs .wrap{padding:0 8px}.mtabs{justify-content:space-between}.topr{gap:10px}.guide .lg{display:none}.role-top{gap:6px}.role-top-nom{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.role-top-chg{letter-spacing:.04em;padding:4px 7px;font-size:11px}.mtab{letter-spacing:.04em;padding:15px 6px 13px;font-size:11px}.mtab .n,.mtab .lg{display:none}.mtab .sm{display:inline}.mpanel{padding-top:32px}}.mpanel:focus{outline:none}.sh{margin-bottom:30px}.sh h2{letter-spacing:-.01em;margin-top:8px;font-size:clamp(28px,4vw,38px);font-weight:300}.sh h2:after{content:"";background:var(--or);width:48px;height:2px;margin-top:14px;display:block}.sh p:not(.cap){color:var(--text-2);max-width:64ch;margin-top:14px;font-size:16.5px}.next{border-top:1px solid var(--line);justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;display:flex}.next button{font:600 13px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;background:0 0;border:0;padding:6px 0}.next button:hover,.next button b{color:var(--or)}.later{color:var(--text-3);margin-top:16px;font-size:14px}.cards{gap:16px;display:grid}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (width<=760px){.c2,.c3{grid-template-columns:minmax(0,1fr)}}.card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--or);padding:24px 26px}.card h3{margin-bottom:10px;font-size:23px;font-weight:400}.card p{color:var(--text-2);font-size:14.5px}.card .ex{border-top:1px dashed var(--line);color:var(--ink);margin-top:14px;padding-top:12px;font-size:14px}.card.small{padding:20px 22px}.card.small .cap{color:var(--ink);margin-bottom:6px;font-size:12.5px;display:block}.card.small p{font-size:14px}.choix{padding-top:48px;padding-bottom:64px}.choix h2{font-family:var(--f-titre);color:var(--ink);margin:10px 0 12px;font-size:clamp(28px,3.6vw,38px);font-weight:300}.choix-l{color:var(--text-2);max-width:62ch;margin-bottom:30px}.choix-g{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;display:grid}.rcarte{text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--or);cursor:pointer;color:var(--text-2);grid-template-columns:44px minmax(0,1fr);align-items:center;gap:4px 14px;padding:18px 18px 16px;display:grid}.rcarte:hover,.rcarte:focus-visible{border-color:var(--or);outline:none;box-shadow:0 6px 20px #05003314}.rcarte .av{border:1px solid var(--or-clair);background:var(--warm-soft);width:44px;height:44px;color:var(--or-fonce);border-radius:50%;justify-content:center;align-items:center;font-size:12px;font-weight:700;display:flex}.rcarte{position:relative}.rcarte.suggere{border-color:var(--or);box-shadow:0 0 0 3px #9c6d3626}.rcarte .sug{letter-spacing:.1em;text-transform:uppercase;background:var(--or);color:#fff;padding:3px 8px;font-size:10.5px;font-weight:700;position:absolute;top:-11px;right:14px}.rcarte b{font-family:var(--f-titre);color:var(--ink);font-size:18px;font-weight:500}.rcarte span.m{font-size:13.5px;line-height:1.5}.pick{border:1px dashed var(--or);background:var(--bg-alt);text-align:center;padding:26px}.pick p{color:var(--text-2);margin-bottom:16px}.pick .roles .rbtn{color:var(--ink);border-color:var(--line)}.pick .roles .rbtn:hover{border-color:var(--or)}.phases{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:8px;display:grid}.phase{background:var(--nuit);color:#fff;text-align:center;letter-spacing:.12em;text-transform:uppercase;padding:12px 4px;font-size:12px;font-weight:700}@media (prefers-color-scheme:dark){.phase{background:var(--surface-2)}}.gates{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:30px;display:grid}.gate{text-align:center;flex-direction:column;align-items:center;gap:6px;padding-top:6px;display:flex;position:relative}.gate:before{content:"";background:var(--line);width:1px;height:14px;position:absolute;top:-8px;left:50%}.gate .pt{border:1px solid var(--line);background:var(--surface);width:42px;height:42px;font:600 13px var(--f-mono);color:var(--text-3);border-radius:50%;place-items:center;display:grid}.gate .lb{color:var(--text-3);font-size:12.5px;line-height:1.35}.gate.on .lb{color:var(--ink);font-weight:600}.gate .mine{letter-spacing:.06em;text-transform:uppercase;color:var(--or);font-size:11px;font-weight:700;line-height:1.3}@media (width<=640px){.phase{letter-spacing:.03em;padding:10px 1px;font-size:9px}.gate .lb{font-size:10.5px}.gate .pt{width:34px;height:34px;font-size:11.5px}.gate .mine{font-size:9px}}.station{border:1px solid var(--line);background:var(--surface)}.st-head{border-bottom:1px solid var(--line);align-items:flex-start;gap:18px;padding:26px 30px 20px;display:flex}.st-head .g{font:600 14px var(--f-mono);background:var(--or);color:#fff;flex:none;padding:6px 10px}.st-head h3{font-size:25px;font-weight:400}.st-head p{color:var(--text-2);max-width:62ch;margin-top:6px;font-size:14.5px}.progress{gap:6px;padding:18px 30px 0;display:flex}.progress span{background:var(--line);flex:1;height:2px}.progress span.on{background:var(--or)}.step{padding:22px 30px 26px;display:none}.step.on{display:block}.step>*+*{margin-top:16px}.step h4{font-size:20px;font-weight:500}.who{color:var(--text-2);align-items:center;gap:12px;font-size:14.5px;display:flex}.av{background:var(--warm-soft);width:38px;height:38px;color:var(--or-fonce);font:700 12.5px var(--f-texte);border:1px solid var(--or-clair);border-radius:50%;flex:none;place-items:center;display:grid}.av.m{background:var(--nuit);color:var(--or-clair);border-color:var(--nuit)}@media (width<=560px){.st-head,.step,.progress{padding-left:18px;padding-right:18px}.st-head{flex-direction:column;gap:10px}}.ticket{border:1px solid var(--line);background:var(--bg-alt);font-size:14px}.ticket .th{border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px;padding:11px 16px;display:flex}.ticket .key{font:600 12.5px var(--f-mono);color:var(--or)}.ticket .tt{font-weight:600}.ticket .type{letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-left:auto;font-size:11px;font-weight:700}.ticket dl{margin:0;padding:4px 16px 12px}.ticket dt{letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:12px;font-size:11.5px;font-weight:700}.ticket dd{margin:2px 0 0}.ticket dd.weak{background:var(--warm-soft);border-left:3px solid var(--or);margin-left:-13px;padding:3px 10px}.verdict{border:1px solid var(--line)}.verdict .vh{background:var(--surface-2);padding:11px 16px;font-size:13.5px}.crit{border-top:1px solid var(--line);grid-template-columns:92px minmax(0,1fr);align-items:start;gap:12px;padding:10px 16px;font-size:14px;display:grid}.pill{font:700 11px var(--f-texte);letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:3px 8px}.pill.ok{background:var(--go-soft);color:var(--go)}.pill.ko{background:var(--nogo-soft);color:var(--nogo)}.crit small{color:var(--text-2);font-size:12.5px;display:block}.choices{flex-wrap:wrap;gap:12px;display:flex}.choice{font:700 14px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;flex:220px;padding:16px 20px}.choice small{letter-spacing:0;text-transform:none;color:var(--text-2);margin-top:4px;font-size:13px;font-weight:500;display:block}.choice:hover{border-color:var(--or)}.choice[aria-pressed=true]{border-color:var(--or);background:var(--brand-soft)}.fb{border-left:3px solid;padding:16px 18px;font-size:14.5px;display:none}.fb.on{display:block}.fb p+p{margin-top:8px}.fb .cap{margin-bottom:4px;display:block}.fb.ok{background:var(--go-soft);border-color:var(--go)}.fb.ok .cap{color:var(--go)}.fb.warn{background:var(--warm-soft);border-color:var(--or)}.note{background:var(--bg-alt);border-left:3px solid var(--nuit);padding:14px 18px;font-size:14.5px}@media (prefers-color-scheme:dark){.note{border-color:var(--or-clair)}}.note .cap{color:var(--ink);margin-bottom:4px;display:block}.keep{gap:12px;margin:0;padding:0;list-style:none;display:grid}.keep li{padding-left:24px;position:relative}.keep li:before{content:"";background:var(--or);width:9px;height:9px;position:absolute;top:.62em;left:2px}.snav{justify-content:space-between;gap:10px;padding:0 30px 26px;display:flex}@media (width<=560px){.snav{padding-left:18px;padding-right:18px}}.btn{font:600 13px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--nuit);cursor:pointer;background:var(--nuit);color:#fff;padding:12px 20px}.btn.ghost{color:var(--ink);border-color:var(--line);background:0 0}.btn[disabled]{opacity:.35;cursor:default}@media (prefers-color-scheme:dark){.btn{background:var(--or);border-color:var(--or);color:var(--nuit)}}.gate{font:inherit;color:inherit;cursor:pointer;background:0 0;border:0}.gate:hover .pt{border-color:var(--or);color:var(--or)}.gate.on .pt{background:var(--or);border-color:var(--or);color:#fff}.gate.done .pt{border-color:var(--or);color:var(--or)}.st-head .ph{letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;font-size:11.5px;font-weight:700;display:block}.statut{letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--text-2);margin-top:10px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block}.statut.ok{border-color:var(--go);color:var(--go)}.statut.part{border-color:var(--or);color:var(--or)}.qui{border-bottom:1px solid var(--line);background:var(--bg-alt);grid-template-columns:repeat(3,minmax(0,1fr));display:grid}.qui>div{border-right:1px solid var(--line);color:var(--text-2);padding:16px 20px;font-size:13.5px}.qui>div:last-child{border-right:0}.qui .cap{color:var(--ink);margin-bottom:8px;font-size:11px;display:block}.qui .chips{margin-bottom:6px}.qui .chip{background:var(--surface);padding:2px 9px;font-size:12px}.qui .chip.me{background:var(--or);border-color:var(--or);color:#fff}.qui .moi{border-right:0;border-top:1px solid var(--line);background:var(--warm-soft);color:var(--ink);grid-column:1/-1;padding:10px 20px}@media (width<=640px){.qui{grid-template-columns:minmax(0,1fr)}.qui>div{border-right:0;border-bottom:1px solid var(--line)}}.pill.hum{background:var(--warm-soft);color:var(--or-fonce)}.qui .qplus{padding:12px 20px;font-size:13px}.qui .qplus p+p{margin-top:6px}.qui .qplus .cap{margin-right:6px;display:inline}.ticket .tplus{padding:0 16px 10px}.ticket .tplus dl{padding:0}.crit details.plus{margin-top:0}.crit details.plus>summary{font:inherit;letter-spacing:0;text-transform:none;color:inherit}.crit details.plus>:not(summary){margin-top:2px}.note details.plus .who{margin-top:4px}.fb details.plus{margin-top:6px}.retenu{font-size:15.5px}code.crits{white-space:normal;overflow-wrap:anywhere}.liens{font-size:14px}.voie{border-top:2px solid var(--or);background:var(--bg-alt);margin:0 0 26px;padding:18px 22px}.voie .cap{margin-bottom:6px;display:block}.voie-t{color:var(--ink);margin:0 0 6px;font-size:17px}.voie-a{color:var(--text-2);margin:0;font-size:14px}h3.sub{font-family:var(--f-titre);color:var(--ink);margin:34px 0 12px;font-size:22px;font-weight:400}.regles{color:var(--text-2);margin:0;padding-left:22px;font-size:15px}.regles li+li{margin-top:8px}.regles b{color:var(--ink)}.regles details.plus{margin-top:0}.regles details.plus>summary{font:inherit;letter-spacing:0;text-transform:none;color:var(--ink);display:inline}.regles details.plus>summary:before{content:none}.regles details.plus>summary b{border-bottom:1px dotted var(--or)}.regles details.plus>p{margin-top:4px}.famille{letter-spacing:.12em;text-transform:uppercase;color:var(--or-fonce);margin:26px 0 12px;font-size:12px;font-weight:700}.famille:first-child{margin-top:0}.iblock{margin-bottom:34px}.ih{font-family:var(--f-titre);color:var(--ink);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 18px;padding-bottom:12px;font-size:24px;font-weight:400;display:flex}.ih .pid{font:700 14px var(--f-mono);color:#fff;background:var(--or);padding:3px 8px}.ih small{font:600 12px var(--f-texte);letter-spacing:.04em;color:var(--text-3);flex-basis:100%}.droits-t{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}.droits-t td{border-top:1px solid var(--line);vertical-align:top;padding:8px 10px}.droits-t td:first-child{color:var(--ink);white-space:nowrap;font-weight:600}.droits-t tr.moi{background:var(--warm-soft)}.droits-t tr.moi td:first-child:after{content:" · pour vous";color:var(--or-fonce);font-size:11px}.warn-line{color:var(--or-fonce);font-size:13.5px}.plist{flex-direction:column;gap:6px;margin-top:6px;display:flex}.plist a{color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-size:14px;text-decoration:none;display:block}.plist a:hover{border-color:var(--or)}.plist a b{font-family:var(--f-mono);color:var(--or);margin-right:8px}.plist a small{color:var(--text-3);font-size:12.5px;display:block}a.n{color:inherit;text-decoration:none}a.n:hover .c{text-decoration:underline}.crow .where a{color:var(--or-fonce)}.crit code{font-size:13px}.pour{color:var(--text-2);max-width:66ch;margin-bottom:22px;font-size:15px}.pour b{color:var(--ink)}.prereq{background:var(--bg-alt);border:1px solid var(--line);border-left:6px solid var(--or);margin-bottom:26px;padding:18px 22px;font-size:14.5px}.prereq .cap{margin-bottom:8px;display:block}.prereq ul{margin:0;padding-left:18px}.prereq li+li{margin-top:4px}ol.inst{counter-reset:i;margin:0;padding:0;list-style:none}ol.inst>li{counter-increment:i;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:0 0 26px;display:grid}ol.inst>li:before{content:counter(i,decimal-leading-zero);font:300 22px var(--f-titre);color:var(--or);border-top:2px solid var(--or);padding-top:4px}ol.inst>li>div>*+*{margin-top:10px}ol.inst h4{font-size:18px;font-weight:500}ol.inst p{color:var(--text-2);font-size:14.5px}ol.inst p b{color:var(--ink)}.ok-line{font-size:13.5px;color:var(--go)!important}.ok-line:before{content:"✓  Vérifier · ";font-weight:700}.cmd{background:var(--code-bg);color:var(--code-fg);position:relative;margin-top:16px!important}.cmd pre{font:13px/1.6 var(--f-mono);margin:0;padding:18px 16px 13px;overflow-x:auto}.cmd .where{font:700 10px var(--f-texte);letter-spacing:.12em;text-transform:uppercase;background:var(--or);color:#fff;padding:1px 7px;position:absolute;top:-9px;left:16px}.cmd .copy{font:700 10px var(--f-texte);letter-spacing:.12em;text-transform:uppercase;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--or-clair);cursor:pointer;padding:1px 8px;position:absolute;top:-10px;right:10px}.cmd .copy:hover{background:var(--or-clair);color:var(--nuit)}.check{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:8px 0 0;padding:0;font-size:14px;list-style:none;display:grid}@media (width<=640px){.check{grid-template-columns:minmax(0,1fr)}}.check label{cursor:pointer;align-items:flex-start;gap:10px;display:flex}.check input{accent-color:var(--or);margin-top:5px}details.help{border:1px solid var(--line);background:var(--surface);margin-top:22px}details.help summary{cursor:pointer;letter-spacing:.1em;text-transform:uppercase;padding:14px 18px;font-size:13px;font-weight:700}details.help table{border-collapse:collapse;width:100%;font-size:14px}details.help td{border-top:1px solid var(--line);vertical-align:top;padding:10px 18px}details.help td:first-child{width:42%;color:var(--text-2)}details.plus{margin-top:8px}details.plus>summary{cursor:pointer;font:700 11px var(--f-texte);letter-spacing:.12em;text-transform:uppercase;color:var(--or-fonce);align-items:center;gap:6px;list-style:none;display:inline-flex}details.plus>summary::-webkit-details-marker{display:none}details.plus>summary:before{content:"+";font:600 13px var(--f-mono)}details.plus[open]>summary:before{content:"−"}details.plus>summary:hover{color:var(--or)}details.plus>:not(summary){margin-top:8px}ol.inst>li>div>p:not(.ok-line):not(.warn-line){font-size:14px}table.droits-t:empty{display:none}@media (width<=560px){.droits-t{table-layout:fixed;font-size:12.5px}.droits-t td{overflow-wrap:anywhere;padding:6px 5px}.droits-t td:first-child,.droits-t code{white-space:normal}}.forrole{flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:22px;display:flex}.forrole .badge{font:700 12px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;background:var(--nuit);color:#fff;padding:6px 12px}@media (prefers-color-scheme:dark){.forrole .badge{background:var(--or);color:var(--nuit)}}.forrole label{color:var(--text-2);cursor:pointer;align-items:center;gap:8px;font-size:14px;display:flex}.forrole input{accent-color:var(--or)}.flowc{border:1px solid var(--line);background:var(--surface);flex-wrap:wrap;align-items:stretch;margin-bottom:30px;display:flex}.flowc .n{border-right:1px solid var(--line);flex:150px;min-width:0;padding:16px 18px}.flowc .n:last-child{border-right:0}.flowc .n .cap{color:var(--text-3);font-size:11px}.flowc .n .c{font:600 14px var(--f-mono);color:var(--or);margin:6px 0 4px;display:block}.flowc .n .c.w{font:600 14px var(--f-texte)}.flowc .n p{color:var(--text-2);font-size:13px}@media (width<=760px){.flowc .n{border-right:0;border-bottom:1px solid var(--line);flex-basis:100%}.flowc .n:last-child{border-bottom:0}}.filter{flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px;display:flex}.filter input{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;flex:280px;padding:11px 14px;font-size:15px}.filter input:focus{border-color:var(--or);outline:none}.filter span{color:var(--text-3);font-size:13px}.cgroup{margin-bottom:28px}.cgroup>summary{cursor:pointer;align-items:baseline;gap:10px;margin-bottom:10px;list-style:none;display:flex}.cgroup>summary::-webkit-details-marker{display:none}.cgroup>summary:before{content:"+";font:600 15px var(--f-mono);color:var(--or)}.cgroup[open]>summary:before{content:"−"}.cgroup h3{font-size:21px;font-weight:400}.crow .k sup.en{font:500 10.5px var(--f-mono);color:var(--text-3);vertical-align:super;margin-left:4px}.cgroup>p{color:var(--text-2);margin-bottom:12px;font-size:14px}.clist{border:1px solid var(--line);background:var(--surface)}.crow{border-top:1px solid var(--line);grid-template-columns:minmax(0,270px) minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:12px 16px;display:grid}.crow:first-child{border-top:0}.crow .k{font:600 13.5px var(--f-mono);color:var(--or);overflow-wrap:anywhere}.crow .k.w{font:600 14px var(--f-texte);color:var(--ink)}.crow .d{font-size:14px}.crow .d small{color:var(--text-3);margin-top:2px;font-size:12.5px;display:block}.crow .where{letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);white-space:nowrap;font-size:11px;font-weight:700}@media (width<=640px){.crow{grid-template-columns:minmax(0,1fr);gap:2px}}.role{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--or);padding:30px}@media (width<=560px){.role{padding:20px 18px}}.role .rt{align-items:center;gap:16px;display:flex}.role .av{width:56px;height:56px;font-size:15px}.role h3{font-size:clamp(28px,4vw,36px);font-weight:300}.role .mission{color:var(--text-2);max-width:62ch;margin-top:14px;font-size:17px}.role .hk{background:var(--warm-soft);border-left:3px solid var(--or);max-width:70ch;margin-top:12px;padding:10px 14px;font-size:14px}.grid2{border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px;padding-top:22px;display:grid}@media (width<=640px){.grid2{grid-template-columns:minmax(0,1fr)}}.grid2 .cap,.moments>.cap{color:var(--ink);margin-bottom:10px;font-size:12px;display:block}.chips{flex-wrap:wrap;gap:6px;display:flex}.chip{border:1px solid var(--line);color:var(--text-2);padding:4px 12px;font-size:12.5px;font-weight:600}.chip.on{background:var(--brand-soft);color:var(--or);border-color:#0000}.chip.off{opacity:.55;text-decoration:line-through}.moments{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}.moment{border-bottom:1px solid var(--line);grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;display:grid}.moment:last-child{border-bottom:0}@media (width<=560px){.moment{grid-template-columns:minmax(0,1fr);gap:4px}}.moment .when{font:500 16px var(--f-titre)}.moment .when small{font:500 12px var(--f-texte);color:var(--text-3);display:block}.moment p{font-size:14.5px}.refs{flex-wrap:wrap;gap:6px;margin-top:6px;display:flex}.refs a{font:600 11.5px var(--f-texte);border:1px solid var(--line);color:var(--ink);padding:2px 8px;text-decoration:none}.refs a b{font-family:var(--f-mono);color:var(--or);margin-right:5px}.refs a:hover{border-color:var(--or)}.list{margin:0;padding-left:18px;font-size:14.5px}.list li+li{margin-top:6px}.never{padding:0;list-style:none}.never li{padding-left:22px;position:relative}.never li:before{content:"✕";color:var(--nogo);font-weight:700;position:absolute;left:0}.cta{flex-wrap:wrap;gap:10px;margin-top:26px;display:flex}.cta a,.cta button{font:600 13px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;background:var(--nuit);color:#fff;border:1px solid var(--nuit);cursor:pointer;padding:13px 20px;text-decoration:none}.cta .ghost{color:var(--ink);border-color:var(--line);background:0 0}@media (prefers-color-scheme:dark){.cta a:not(.ghost),.cta button:not(.ghost){background:var(--or);border-color:var(--or);color:var(--nuit)}}.term{font:inherit;color:inherit;border:0;border-bottom:1px dotted var(--or);cursor:help;background:0 0;padding:0;position:relative}.term .def{background:var(--nuit);color:#f4f1ea;width:max-content;max-width:280px;font:400 13px/1.5 var(--f-texte);letter-spacing:0;text-transform:none;text-align:left;pointer-events:none;z-index:10;white-space:normal;padding:9px 12px;display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%)}.term .def b{color:var(--or-clair);margin-bottom:2px;font-weight:700;display:block}.term:hover .def,.term:focus .def,.term[aria-expanded=true] .def{display:block}footer{background:var(--bg-alt);border-top:1px solid var(--divider);color:var(--text-2);padding:24px 0;font-size:13px}@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Context Nexus</a>
+    <div class="topr">
+    <span class="role-top" data-moi hidden><span class="av" data-moi-av></span><span class="role-top-nom" data-moi-nom></span><button type="button" class="role-top-chg" data-changer aria-label="Changer de rôle">Changer</button></span>
+    <a class="guide" href="guide/">Guide<span class="lg"> complet</span></a></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="cap">Context Nexus · découverte</p>
+    <h1>Comprendre le Nexus avant de s'en servir</h1>
+    <p class="lede">À quoi il sert, comment un ticket le traverse, comment s'installer, et les commandes de votre rôle.</p>
+    <span class="proto">Prototype</span>
+  </div>
+</div>
+
+<section class="choix wrap" data-choix aria-labelledby="choix-t" hidden>
+  <p class="cap">Avant de commencer</p>
+  <h2 id="choix-t">Quel est votre rôle&nbsp;?</h2>
+  <p class="choix-l">La page ne vous montre que ce qui vous concerne&nbsp;: votre installation, vos commandes, ce que vous faites à chaque gate.</p>
+  <div data-choix-roles></div>
+</section>
+
+<nav class="maintabs" aria-label="Rubriques">
+  <div class="wrap">
+  <div class="mtabs" role="tablist">
+    <button class="mtab" role="tab" id="mt-essentiel" aria-controls="panel-essentiel"><span class="n">01</span><span class="lg">L'essentiel</span><span class="sm">Essentiel</span></button>
+    <button class="mtab" role="tab" id="mt-voyage" aria-controls="panel-voyage"><span class="n">02</span><span class="lg">Le voyage</span><span class="sm">Voyage</span></button>
+    <button class="mtab" role="tab" id="mt-installer" aria-controls="panel-installer"><span class="n">03</span><span class="lg">S'installer</span><span class="sm">Installer</span></button>
+    <button class="mtab" role="tab" id="mt-commandes" aria-controls="panel-commandes"><span class="n">04</span><span class="lg">Mes commandes</span><span class="sm">Commandes</span></button>
+    <button class="mtab" role="tab" id="mt-role" aria-controls="panel-role"><span class="n">05</span><span class="lg">Mon rôle</span><span class="sm">Rôle</span></button>
+  </div>
+  </div>
+  </div>
+</nav>
+
+<main class="wrap" data-contenu>
+
+<!-- 01 · L'essentiel -->
+<section class="mpanel" role="tabpanel" id="panel-essentiel" aria-labelledby="mt-essentiel" tabindex="-1">
+  <div class="sh">
+    <p class="cap">01 · L'essentiel</p>
+    <h2>Trois endroits, cinq règles</h2>
+    <p>Le central ne décide pas et n'écrit jamais de lui-même dans Jira ou GitLab&nbsp;: ce qui y part passe par vous.</p>
+  </div>
+  <div class="cards c3">
+    <div class="card small"><span class="cap">La webapp du central</span><p>Chercher ce qui existe, répondre aux questions, tenir les référentiels métier, régler les règles, suivre.</p></div>
+    <div class="card small"><span class="cap">Claude Code dans le dépôt</span><p>Traiter un ticket, de la vérification à la livraison.</p></div>
+    <div class="card small"><span class="cap">Jira et GitLab</span><p>Écrire le besoin, relire, approuver, décider.</p></div>
+  </div>
+  <h3 class="sub">Cinq règles pour tous</h3>
+  <ol class="regles">
+    <li><details class="plus"><summary><b>Le Nexus lit, vous écrivez.</b></summary><p>Ce qui part vers Jira ou GitLab part en votre nom, avec votre accord.</p></details></li>
+    <li><details class="plus"><summary><b>Rien sans source.</b></summary><p>Une information sans source ne compte pas. Une spec <i>draft</i> est une hypothèse non relue&nbsp;: citez-la comme telle.</p></details></li>
+    <li><details class="plus"><summary><b>La machine propose, une personne décide.</b></summary><p>Aucun verdict de la machine ne remplace une approbation.</p></details></li>
+    <li><details class="plus"><summary><b>Aucun secret ni donnée client.</b></summary><p>Ni dans un ticket, ni dans une conversation, ni dans un référentiel. Ne cherchez pas à retrouver ce que le Nexus a masqué.</p></details></li>
+    <li><details class="plus"><summary><b>Ne touchez jamais <code>.nexus/</code> à la main.</b></summary><p>Un instantané modifié ne donne plus jamais de feu vert.</p></details></li>
+  </ol>
+  <div class="note vocab" style="margin-top:22px"><span class="cap">Les mots à connaître</span><button class="term" type="button" aria-expanded="false">central<span class="def" role="tooltip"><b>Central</b>Le service partagé&nbsp;: webapp, serveur nexus, registre.</span></button> · <button class="term" type="button" aria-expanded="false">nœuds<span class="def" role="tooltip"><b>Nœud</b>Organisation, regroupement ou produit&nbsp;; règles et droits s'y attachent et s'héritent.</span></button> · <button class="term" type="button" aria-expanded="false">instantané<span class="def" role="tooltip"><b>Instantané (.nexus/)</b>La copie signée des règles et du contexte d'un produit, dans son dépôt.</span></button> · <button class="term" type="button" aria-expanded="false">brief<span class="def" role="tooltip"><b>Brief</b>Le contexte assemblé pour un ticket&nbsp;: règles, capacité, extraits sourcés, avertissements.</span></button> · <button class="term" type="button" aria-expanded="false">question ouverte<span class="def" role="tooltip"><b>Question ouverte</b>Une incertitude d'une spec, à trancher par une personne.</span></button> · <button class="term" type="button" aria-expanded="false">quality gate<span class="def" role="tooltip"><b>Quality gate</b>G1 à G6 seulement&nbsp;: le passage d'une phase à la suivante, décidé par une personne.</span></button>. Tout le vocabulaire&nbsp;: <a href="guide/#vocabulaire">le guide</a>.</div>
+  <div class="next"><span></span><button type="button" data-go="voyage">Suivant&nbsp;: <b>Le voyage d'un ticket</b> →</button></div>
+</section>
+
+<!-- 02 · Le voyage -->
+<section class="mpanel" role="tabpanel" id="panel-voyage" aria-labelledby="mt-voyage" tabindex="-1" hidden>
+  <div class="sh">
+    <p class="cap">02 · Le voyage d'un ticket</p>
+    <h2>Six phases, six gates</h2>
+    <p>Chaque phase se termine par une gate&nbsp;; à chaque gate, un NO-GO renvoie à la phase d'avant, avec le critère nommé. On suit un même ticket, un exemple fictif («&nbsp;Prolonger un emprunt depuis l'application&nbsp;», pour l'appli d'une médiathèque), de son besoin à son retrait. Cliquez une gate pour l'ouvrir.</p>
+  </div>
+  <div class="phases" aria-hidden="true">
+    <div class="phase">Besoin</div><div class="phase">Spécifier</div><div class="phase">Développer, livrer</div><div class="phase">Mettre en production</div><div class="phase">Mesurer (90&nbsp;jours)</div><div class="phase">Retirer</div>
+  </div>
+  <div class="gates" role="list" aria-label="Les six gates, une à la fin de chaque phase" data-gates></div>
+
+  <div data-station></div>
+  <div class="next"><button type="button" data-go="essentiel">← <b>L'essentiel</b></button><button type="button" data-go="installer">Suivant&nbsp;: <b>S'installer</b> →</button></div>
+</section>
+
+<!-- 03 · S'installer -->
+<section class="mpanel" role="tabpanel" id="panel-installer" aria-labelledby="mt-installer" tabindex="-1" hidden>
+  <div class="sh">
+    <p class="cap">03 · S'installer</p>
+    <h2>Votre installation</h2>
+  </div>
+
+  <div class="voie" data-voie aria-live="polite"></div>
+
+  <!-- P1 : tout le monde -->
+  <div class="iblock" data-pour="tous">
+    <h3 class="ih"><span class="pid">P1</span>Obtenir son accès<small>tout le monde · une fois</small></h3>
+    <ol class="inst">
+      <li><div><h4>Demander l'adresse</h4><details class="plus"><summary>Détails</summary><p>Demandez à l'équipe plateforme l'adresse de la webapp et la façon de vous connecter (compte de l'organisation ou compte local).</p></details></div></li>
+      <li><div><h4>Se connecter</h4><details class="plus"><summary>Détails</summary><p>Ouvrez la webapp, cliquez <b>Se connecter</b>. La session dure 8&nbsp;heures.</p></details></div></li>
+      <li><div><h4>Demander votre rôle sur votre produit</h4>
+        <table class="droits-t" data-droits></table>
+        <details class="plus"><summary>Détails</summary><p>Au Responsable du corpus de ce produit, en précisant ce dont vous avez besoin&nbsp;:</p>
+        <table class="droits-t" data-droits-autres>
+          <tr data-d="lecteur"><td>Lire</td><td><code>lecteur</code></td><td>lire, chercher, suivre</td><td>accordé par le Responsable du corpus</td></tr>
+          <tr data-d="contributeur"><td>Contribuer</td><td><code>contributeur</code></td><td>répondre aux questions ouvertes, travailler dans Claude Code</td><td>accordé par le Responsable du corpus</td></tr>
+          <tr data-d="business-editor"><td>Métier</td><td><code>business-editor</code><br><small>publier&nbsp;: <code>business-publisher</code></small></td><td>sources, personas, designs, intentions</td><td>à demander à part</td></tr>
+          <tr data-d="okr-editor"><td>Objectifs</td><td><code>okr-editor</code><br><small>publier&nbsp;: <code>okr-publisher</code></small></td><td>écrire des OKR</td><td>à demander à part</td></tr>
+          <tr data-d="ux"><td>Relier Figma</td><td><code>ux</code></td><td>connexion Figma, design system qui fait foi, maquettes&nbsp;; ni accès, ni exceptions</td><td>accordé par le Responsable du corpus</td></tr>
+          <tr data-d="owner"><td>Décrire le produit</td><td><code>owner</code></td><td>le produit, ses sources, ses accès, ses règles</td><td>accordé par le Responsable du corpus</td></tr>
+          <tr data-d="auditeur"><td>Auditer</td><td><code>auditeur</code></td><td>auditer l'instance</td><td>à demander à l'équipe plateforme</td></tr>
+        </table>
+        <p class="warn-line">Les rôles <code>owner</code> et <code>contributeur</code> ne donnent pas les droits métier&nbsp;: demandez-les à part.</p></details></div></li>
+      <li><div><h4>Pas de jeton à recopier</h4><details class="plus"><summary>Détails</summary><p>Si vous travaillez dans Claude Code, rien d'autre à demander&nbsp;: Claude Code se connecte au central avec ce même compte (P3, étape&nbsp;7). Personne ne vous remet de jeton.</p></details></div></li>
+    </ol>
+    <p class="ok-line">Menu utilisateur › <b>Mes droits</b>&nbsp;: vos rôles par nœud, et d'où ils viennent.</p>
+    <details class="help"><summary>Si ça bloque</summary><table>
+      <tr><td>Un produit «&nbsp;n'existe pas&nbsp;» (erreur 404)</td><td>C'est un produit que vous n'avez pas le droit de lire.</td></tr>
+      <tr><td>Un bouton est absent</td><td>C'est une permission absente&nbsp;: Mes droits, puis demandez le rôle.</td></tr>
+    </table></details>
+  </div>
+
+  <!-- P2 : Tech Lead -->
+  <div class="iblock" data-pour="tl">
+    <h3 class="ih"><span class="pid">P2</span>Brancher le dépôt de l'équipe<small>Tech Lead · une fois par dépôt · après l'embarquement du produit (P13)</small></h3>
+    <p class="pour">Personne hors de l'équipe n'écrit dans son dépôt ni dans son GitLab&nbsp;: c'est vous qui posez tout, par MR.</p>
+    <ol class="inst">
+      <li><div><h4>Instantané</h4>
+        <div class="cmd"><span class="where">Terminal</span><pre>git switch -c nexus/premier-instantane</pre><button class="copy" type="button">Copier</button></div>
+        <div class="cmd"><span class="where">Terminal</span><pre>git apply --index &lt;chemin&gt;/&lt;dépôt&gt;.nexus.patch</pre><button class="copy" type="button">Copier</button></div>
+        <details class="plus"><summary>Détails</summary><p>Vous recevez de l'équipe plateforme un fichier <code>&lt;dépôt&gt;.nexus.patch</code>. Sur une branche&nbsp;:</p>
+        <p>Commitez, poussez, ouvrez la MR, faites-la relire, fusionnez. Le dossier <code>.nexus/</code> est dans le dépôt.</p></details></div></li>
+      <li><div><h4>Tests de caractérisation</h4><details class="plus"><summary>Détails</summary><p>Si le produit a des specs «&nbsp;as-is&nbsp;»&nbsp;: vous recevez <code>&lt;dépôt&gt;.patch</code> et un <code>LISEZMOI.md</code>. Même geste (<code>git apply --index</code>), MR, fusion. Votre CI les exécute&nbsp;; un test rouge signale une spec fausse, pas un bug.</p></details></div></li>
+      <li><div><h4>CI</h4>
+        <div class="cmd"><span class="where">.gitlab-ci.yml</span><pre>include:
+  - local: .nexus/ci/gate-check.gitlab-ci.yml</pre><button class="copy" type="button">Copier</button></div>
+        <details class="plus"><summary>Détails</summary><p>Dans <code>.gitlab-ci.yml</code>, incluez le composant fourni&nbsp;:</p></details></div></li>
+      <li><div><h4>Variable de CI</h4><p><code>NEXUS_GITLAB_TOKEN</code></p><details class="plus"><summary>Détails</summary><p>GitLab › Paramètres › CI/CD › Variables&nbsp;: créez <code>NEXUS_GITLAB_TOKEN</code>, masquée, avec un jeton de projet à portée <code>read_api</code>. Si l'équipe plateforme a mis en place la signature des instantanés, ajoutez aussi, au niveau du groupe, <code>NEXUS_SNAPSHOT_KEYS</code> (la clé publique qu'elle vous donne) et <code>NEXUS_REQUIRE_SIGNATURE=1</code>. <code>NEXUS_FIGMA_TOKEN</code> (jeton Figma de lecture, masqué) est facultatif&nbsp;: sans lui, G2 fait vérifier les maquettes par le central, avec la connexion Figma du produit (P7).</p></details></div></li>
+      <li><div><h4>Approbations</h4><p><code>.nexus/approvals/rules.yaml</code> · <code>CODEOWNERS</code></p><details class="plus"><summary>Détails</summary><p>Appliquez dans GitLab les règles de <code>.nexus/approvals/rules.yaml</code> et copiez le <code>CODEOWNERS</code> de <code>.nexus/approvals/</code> à la racine. Ils viennent des responsables de gate nommés au central (P16).</p></details></div></li>
+      <li><div><h4>Commandes Claude Code</h4><p><code>.mcp.json</code> · <code>.claude/commands/</code> · <code>.claude/skills/</code></p><details class="plus"><summary>Détails</summary><p>Demandez à l'équipe plateforme les fichiers <code>.mcp.json</code>, <code>.claude/commands/</code> et <code>.claude/skills/</code> de votre dépôt (elle les génère pour vous). Commitez-les par MR&nbsp;: toute l'équipe en profite, et personne n'a besoin du dépôt de l'outil.</p></details></div></li>
+    </ol>
+    <p class="ok-line">Ouvrez une MR de test&nbsp;: un job <code>gate-check</code> apparaît, et son widget de tests montre des cas <code>G3 · &lt;critère&gt;</code>, et aussi <code>G2 · &lt;critère&gt;</code> quand la MR modifie une spec. Le job tourne même si un job précédent a échoué.</p>
+    <details class="help"><summary>Si ça bloque</summary><table>
+      <tr><td>Job gate-check&nbsp;: «&nbsp;NEXUS_GITLAB_TOKEN absent&nbsp;»</td><td>Créer la variable (étape&nbsp;4).</td></tr>
+      <tr><td>Le job ne peut pas installer son outil</td><td>L'outil n'est pas encore publié sur votre index interne&nbsp;: demandez à l'équipe plateforme&nbsp;; en attendant, retirez l'inclusion et utilisez <code>/gate g3</code> sur le poste (un avis, pas une preuve).</td></tr>
+      <tr><td><code>git apply</code> refuse le patch</td><td>Le dépôt a changé depuis la génération&nbsp;: demandez un nouveau patch.</td></tr>
+    </table></details>
+  </div>
+
+  <!-- P3 : Développeur, QA, Tech Lead -->
+  <div class="iblock" data-pour="dev qa tl">
+    <h3 class="ih"><span class="pid">P3</span>Équiper son poste et Claude Code<small>Développeur, QA, Tech Lead · étapes 1 à 4&nbsp;: une fois par poste · étapes 5 à 8&nbsp;: une fois par dépôt</small></h3>
+    <div class="prereq">
+      <span class="cap">Avant de commencer</span>
+      <ul>
+        <li>Claude Code installé (méthode de l'organisation), <code>git</code>, <code>uv</code>, Zscaler actif pour GitLab.</li>
+        <li>Le clone du dépôt d'équipe sur la branche avec <code>.nexus/</code> et le <code>.mcp.json</code> commité par le Tech Lead (P2).</li>
+        <li>Vos comptes Jira et GitLab, et votre rôle <code>contributeur</code> sur le produit (P1).</li>
+      </ul>
+    </div>
+    <ol class="inst">
+      <li><div><h4>Installer nexus-local</h4>
+        <div class="cmd"><span class="where">Terminal</span><pre>nexus-local --help</pre><button class="copy" type="button">Copier</button></div>
+        <p class="ok-line">la commande répond.</p>
+        <details class="plus"><summary>Détails</summary><p>Le serveur qui lit l'instantané sur votre poste. Ouvrez la page <b>Installer son poste</b> du central (menu de la webapp › Installer mon poste, ou <code>https://&lt;adresse du central&gt;/api/v1/poste</code>), connectez-vous, téléchargez le paquet, vérifiez son empreinte SHA-256, puis installez le fichier avec la commande <code>uv tool install</code> affichée sur la page.</p>
+        <p>Si le navigateur a ajouté <code>(1)</code>, rendez au fichier son nom d'origine avant de l'installer. La page indique comment configurer les certificats, le miroir PyPI et Python derrière Zscaler.</p></details></div></li>
+      <li><div><h4>Votre jeton GitLab personnel</h4>
+        <div class="cmd"><span class="where">.env</span><pre>SPECKIT_GITLAB_TOKEN=&lt;votre jeton personnel GitLab&gt;</pre><button class="copy" type="button">Copier</button></div>
+        <details class="plus"><summary>Détails</summary><p>Portée <code>read_api</code>, pour que Claude lise la CI de vos MR. Créez-le vous-même dans GitLab (Préférences › Jetons d'accès) et rangez-le dans <code>~/.config/nexus-local/.env</code>, hors de tout dépôt. Créez le fichier avec les permissions 600 comme indiqué sur la page, puis saisissez cette ligne dans un éditeur&nbsp;:</p>
+        <p>Clé de signature (si l'équipe plateforme en publie une)&nbsp;: collez la ligne de clé publique dans <code>~/.config/nexus-local/snapshot-keys</code>. C'est une clé publique, pas un secret.</p></details></div></li>
+      <li><div><h4>Brancher Jira et GitLab dans Claude Code</h4><details class="plus"><summary>Détails</summary><p>Ajoutez les serveurs MCP Jira et GitLab de l'organisation au niveau utilisateur avec les commandes publiées sur <b>Installer son poste</b>. Si une commande manque, demandez-la à la plateforme. Authentifiez chaque serveur depuis <code>/mcp</code> si Claude Code le demande. Sans MCP GitLab, la livraison peut passer par <code>git push</code> et <code>glab</code>.</p></details></div></li>
+      <li><div><h4>Repli REST de Jira (facultatif)</h4>
+        <div class="cmd"><span class="where">.env</span><pre>SPECKIT_JIRA_URL=https://&lt;votre-site&gt;.atlassian.net
+SPECKIT_JIRA_EMAIL=&lt;votre e-mail Atlassian&gt;
+SPECKIT_JIRA_TOKEN=&lt;votre jeton d'API Atlassian&gt;</pre><button class="copy" type="button">Copier</button></div>
+        <div class="cmd"><span class="where">Terminal</span><pre>nexus-local jira access</pre><button class="copy" type="button">Copier</button></div>
+        <p class="ok-line">la commande répond <code>"reachable": true</code> avec votre nom.</p>
+        <details class="plus"><summary>Détails</summary><p>À poser si le MCP Jira vous manque (non fourni, ou vous n'avez pas les droits). Dans le même fichier <code>~/.config/nexus-local/.env</code>&nbsp;:</p>
+        <p>Le jeton se crée sur id.atlassian.com (Sécurité › Jetons d'API). Pour un Jira Data Center, omettez <code>SPECKIT_JIRA_EMAIL</code> et mettez un jeton d'accès personnel. Les droits sont les vôtres&nbsp;: Claude ne voit et n'écrit que ce que vous pouvez voir et écrire.</p></details></div></li>
+      <li><div><h4>Ouvrir Claude Code dans le dépôt</h4>
+        <div class="cmd"><span class="where">Terminal</span><pre>cd &lt;dépôt de l'équipe&gt;
+claude</pre><button class="copy" type="button">Copier</button></div></div></li>
+      <li><div><h4>Approuver les serveurs du projet</h4><p><code>nexus-local</code> · <code>nexus</code> · <code>figma</code></p><details class="plus"><summary>Détails</summary><p>Au premier lancement, Claude Code demande d'approuver les serveurs MCP déclarés dans le dépôt&nbsp;: acceptez <code>nexus-local</code> et <code>nexus</code>, et <code>figma</code> s'il est déclaré.</p>
+        <p><code>figma</code> (le MCP Figma officiel) n'est posé que si le produit a un design system qui fait foi (P7)&nbsp;: authentifiez-le par <code>/mcp</code> › <code>figma</code> › <b>Authenticate</b>, avec votre compte Figma.</p></details></div></li>
+      <li><div><h4>Se connecter au central</h4>
+        <div class="cmd"><span class="where">Claude Code</span><pre>/mcp › nexus › Authenticate</pre></div>
+        <div class="cmd"><span class="where">Terminal</span><pre>nexus-local --repo . login</pre><button class="copy" type="button">Copier</button></div>
+        <details class="plus"><summary>Détails</summary><p>Tapez <code>/mcp</code>, choisissez <code>nexus</code> (signalé «&nbsp;à authentifier&nbsp;»), puis <b>Authenticate</b>. Le navigateur s'ouvre&nbsp;: connectez-vous, puis <b>Autoriser</b>. Un rôle retiré vaut tout de suite&nbsp;; la connexion se renouvelle seule. Faites de même une fois dans un terminal, pour les commandes de nexus-local qui parlent au central&nbsp;:</p>
+        <p>Pour couper l'accès de ce poste&nbsp;: <code>nexus-local --repo . logout</code>. Si le central est injoignable, le travail sur un ticket continue sur l'instantané du dépôt.</p></details></div></li>
+      <li><div><h4>Poste en conteneur</h4><p><code>nexus-poste-kit.zip</code></p><details class="plus"><summary>Détails</summary><p>Voie recommandée&nbsp;: la page «&nbsp;Installer mon poste&nbsp;» (onglet «&nbsp;Conteneur Docker&nbsp;») fournit le kit à télécharger (<code>nexus-poste-kit.zip</code>), que vous construisez sur votre machine&nbsp;; aucune image n'est publiée. Les ports de retour et le certificat derrière Zscaler&nbsp;: <a href="guide/#p3">P3 dans le guide</a>.</p></details></div></li>
+      <li><div><h4>Vérifier, dans Claude Code</h4>
+        <div class="cmd"><span class="where">Claude Code</span><pre>appelle l'outil snapshot_status du serveur nexus-local</pre><button class="copy" type="button">Copier</button></div>
+        <div class="cmd"><span class="where">Terminal</span><pre>nexus-local --repo . status</pre><button class="copy" type="button">Copier</button></div>
+        <details class="plus"><summary>Détails</summary><p><code>/mcp</code>&nbsp;: <code>nexus-local</code>, <code>nexus</code>, les MCP Jira et GitLab configurés, et <code>figma</code> s'il est déclaré, sont connectés. Puis&nbsp;:</p>
+        <p>Il donne votre produit, la date de l'instantané, et dit s'il est signé, périmé ou modifié. Enfin, <code>/tickets</code>&nbsp;: la liste de vos tickets s'affiche. Hors de Claude Code, en cas de doute&nbsp;:</p></details></div></li>
+    </ol>
+    <ul class="check" aria-label="Liste de contrôle">
+      <li><label><input type="checkbox">nexus-local installé</label></li>
+      <li><label><input type="checkbox">jeton GitLab dans ~/.config/nexus-local/.env</label></li>
+      <li><label><input type="checkbox">MCP Jira et GitLab ajoutés</label></li>
+      <li><label><input type="checkbox">.nexus/ présent</label></li>
+      <li><label><input type="checkbox">serveurs du projet approuvés</label></li>
+      <li><label><input type="checkbox">nexus authentifié dans /mcp</label></li>
+      <li><label><input type="checkbox">nexus-local login fait</label></li>
+    </ul>
+    <details class="help"><summary>Si ça bloque</summary><table>
+      <tr><td><code>nexus-local</code> et <code>nexus</code> absents de <code>/mcp</code></td><td>Vous avez ouvert Claude Code hors du dépôt, ou <code>.mcp.json</code> n'est pas commité (P2, étape&nbsp;6).</td></tr>
+      <tr><td>Vous avez refusé les serveurs au premier lancement</td><td><code>claude mcp reset-project-choices</code>, puis relancez Claude Code.</td></tr>
+      <tr><td><code>nexus</code> redemande la connexion</td><td>Session expirée&nbsp;: <code>/mcp</code> › <code>nexus</code> › Authenticate.</td></tr>
+      <tr><td><code>nexus</code> connecté mais un produit «&nbsp;inconnu&nbsp;»</td><td>Votre compte n'a pas de rôle sur ce produit (P1).</td></tr>
+      <tr><td>«&nbsp;poste non connecté au central&nbsp;: lancer nexus-local login&nbsp;»</td><td>P3, étape&nbsp;7, dans un terminal.</td></tr>
+      <tr><td>«&nbsp;ce central n'annonce pas de serveur d'autorisation&nbsp;»</td><td>Le central ne propose pas encore la connexion des personnes&nbsp;: signalez-le à l'équipe plateforme.</td></tr>
+      <tr><td>«&nbsp;aucun instantané .nexus/&nbsp;»</td><td>Le dépôt n'a pas encore reçu son instantané&nbsp;: P2, étape&nbsp;1.</td></tr>
+      <tr><td>«&nbsp;instantané modifié localement&nbsp;»</td><td><code>git checkout -- .nexus/</code>, ou demandez un nouvel instantané.</td></tr>
+    </table></details>
+  </div>
+
+  <!-- Responsable du corpus : la session de construction du corpus -->
+  <div class="iblock" data-pour="corpus">
+    <div class="note"><span class="cap">Votre session Claude Code</span>Pour construire les specs as-is (P14), vous travaillez dans une session Claude Code ouverte dans <code>workspace/&lt;équipe&gt;/</code>, préparé par l'équipe plateforme et jamais versionné. Vous n'avez pas à équiper de poste vous-même.</div>
+  </div>
+
+  <!-- Les autres rôles : la webapp, Jira et GitLab -->
+  <div class="iblock" data-pour="pm po ux appr dg regles mgr sponsor secu dpo">
+    <div class="note"><span class="cap">Rien d'autre à installer</span>Votre rôle travaille dans la webapp<span data-jg>, Jira et GitLab</span>. Votre accès (P1) suffit.</div>
+  </div>
+
+  <p class="later">Tous les détails, et le dépannage complet&nbsp;: <a href="guide/#ch-demarrer">«&nbsp;Démarrer&nbsp;» dans le guide</a> et <a href="guide/#depannage">son dépannage</a>.</p>
+  <div class="next"><button type="button" data-go="voyage">← <b>Le voyage</b></button><button type="button" data-go="commandes">Suivant&nbsp;: <b>Mes commandes</b> →</button></div>
+</section>
+
+<!-- 04 · Mes commandes -->
+<section class="mpanel" role="tabpanel" id="panel-commandes" aria-labelledby="mt-commandes" tabindex="-1" hidden>
+  <div class="sh">
+    <p class="cap">04 · Mes commandes</p>
+    <h2>Ce que vous tapez, et où</h2>
+  </div>
+  <div data-cmd-body></div>
+  <p class="later">La liste complète, avec le code qui définit chaque commande&nbsp;: <a href="guide/#liste-commandes">la liste des commandes du guide</a>.</p>
+  <div class="next"><button type="button" data-go="installer">← <b>S'installer</b></button><button type="button" data-go="role">Suivant&nbsp;: <b>Mon rôle</b> →</button></div>
+</section>
+
+<!-- 05 · Mon rôle -->
+<section class="mpanel" role="tabpanel" id="panel-role" aria-labelledby="mt-role" tabindex="-1" hidden>
+  <div class="sh">
+    <p class="cap">05 · Mon rôle</p>
+    <h2>Votre rôle en une carte</h2>
+    <p>Votre mission, où vous travaillez, vos droits, vos procédures et ce que vous faites aux gates, tels que le guide les décrit.</p>
+  </div>
+  <div data-role-body></div>
+  <div class="next"><button type="button" data-go="commandes">← <b>Mes commandes</b></button><span></span></div>
+</section>
+</main>
+
+<footer><div class="wrap">Prototype de la page de découverte, tirée du guide d'utilisation. Le ticket MED-42 et la médiathèque sont un exemple fictif. La référence reste <a href="guide/">le guide complet</a>.</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var GUIDE="guide/";
+
+  // Les anciens liens du guide (context-nexus/#p3, #parcours-dev) pointaient ici : tout fragment qui n'est pas un onglet
+  // est renvoyé vers le guide, avant tout rendu.
+  if(location.hash.length>1&&!/^#(essentiel|voyage|installer|commandes|role)$/.test(location.hash)){location.replace(GUIDE+location.hash);return}
+
+  // Source unique : le guide (guide/index.html). Procédures : PROCS du guide ; rôles : ROLES du guide (sans le participant
+  // d'un hackathon) ; ce que fait chaque rôle aux gates : la vue d'ensemble du guide (MK, sinon ACT) et les fiches de gate.
+  var PROCS={
+    p1:["Obtenir son accès","Webapp, rôle, Mes droits"],p2:["Brancher le dépôt","Instantané, CI, approbations, par MR"],
+    p3:["Équiper son poste","nexus-local, jetons, MCP, connexion"],p4:["Interroger l'existant","Ce que le système fait déjà"],
+    p5:["Écrire un ticket prêt","Étant donné, quand, alors"],p6:["Répondre aux questions","Trancher, ou reporter"],
+    p7:["Référentiels métier","OKR, personas, designs"],p8:["Ticket, chemin court","/tickets → /implement"],
+    p9:["Ticket avec Spec Kit","/parcours encadre Spec Kit"],p10:["Livrer et passer G3","/gate g3, /deliver, fusion"],
+    p11:["Relire et approuver","Diff, spec, plan d'activation"],p12:["Décider une gate","GO, NO-GO, dérogation"],
+    p13:["Embarquer un produit","Décrire, sources, accès"],p14:["Construire les specs as-is","/capacites → /constitution"],
+    p15:["Valider et surveiller","Revue de la semaine"],p16:["Nommer les responsables","Rôles de gouvernance"],
+    p17:["Régler contrôles et gates","Ajouter, exceptions, préavis"],p18:["Mettre à jour l'instantané","snapshot pull, puis MR"],
+    p19:["Suivre l'avancement","Observatoire, qualité, stats"],p20:["Auditer","Journal, écritures déléguées"]
+  };
+  var FAMILLES=[["Produit",["pm","po","ux"]],["Ingénierie",["tl","dev","qa"]],["Gouvernance",["appr","dg"]],["Tenir le Nexus à jour",["corpus","regles"]],["Suivre et auditer",["mgr","sponsor","secu","dpo"]]];
+  var ROLES=[
+    {id:"pm",av:"PM",nom:"Product Manager",mission:"Vous portez le besoin : vous écrivez le ticket Besoin et décidez G1, puis vous jugez les résultats à G5 et cadrez un retrait à G6.",lieux:{web:true,code:false,jg:true},droits:["contributeur","okr-editor"],once:["p1"],daily:["p4","p5","p7"],gates:{g1:"décide (Jira)",g5:"Continue, Spec ou Retire",g6:"décide"}},
+    {id:"po",av:"PO",nom:"Product Owner",mission:"Vous rendez les tickets prêts à construire, tranchez les questions ouvertes et approuvez la spec à G2.",lieux:{web:true,code:false,jg:true},droits:["contributeur","business-editor"],once:["p1"],daily:["p4","p5","p6","p7"],gates:{g1:"critères d'acceptation",g2:"approuve"}},
+    {id:"ux",av:"UX",nom:"UX",mission:"Vous reliez Figma au produit, tenez les personas et les designs sourcés, et vous approuvez la spec à G2 pour l'expérience.",lieux:{web:true,code:false,jg:true},droits:["contributeur","business-editor","ux"],once:["p1"],daily:["p4","p6","p7"],gates:{g1:"personas, Figma",g2:"approuve"}},
+    {id:"tl",av:"TL",nom:"Tech Lead",mission:"Vous branchez le dépôt sur le Nexus, puis vous codez et relisez avec l'équipe.",lieux:{web:false,code:true,jg:true},droits:["contributeur","approbateur nommé"],once:["p1","p2","p3"],daily:["p8","p9","p10","p11","p18"],gates:{g2:"approuve",g3:"approuve",g6:"dépendances et flux"}},
+    {id:"dev",av:"DEV",nom:"Développeur",mission:"Vous transformez un ticket prêt en merge request qui passe G3, depuis Claude Code dans le dépôt.",lieux:{web:false,code:true,jg:true},droits:["contributeur"],once:["p1","p3"],daily:["p8","p9","p10","p18"],gates:{g2:"clarify, plan, tasks",g3:"/gate g3, /deliver",g4:"plan d'activation"}},
+    {id:"qa",av:"QA",nom:"QA",mission:"Vous relisez et approuvez les MR, et vous vérifiez que les tests de caractérisation passent en CI.",lieux:{web:true,code:true,jg:true},droits:["contributeur","approbateur nommé"],once:["p1","p3"],daily:["p11","p19"],gates:{g3:"approuve"}},
+    {id:"appr",av:"APP",nom:"Approbateur de gate",mission:"Nommé pour une gate, vous approuvez la MR ou la refusez en nommant le critère.",lieux:{web:true,code:false,jg:true},droits:["nommé dans Rôles de gouvernance"],once:["p1"],daily:["p11","p12"],gates:{g2:"approuve",g3:"approuve"}},
+    {id:"dg",av:"DG",nom:"Decision Guarantor",mission:"Seul de votre rôle sur le nœud, vous accordez les dérogations, attestez en PCI ou CAB et levez les escalades.",lieux:{web:true,code:false,jg:true},droits:["nommé dans Rôles de gouvernance"],once:["p1"],daily:["p12","p11"],gates:{g2:"arbitre l'escalade",g3:"déroge, atteste"}},
+    {id:"corpus",av:"COR",nom:"Responsable du corpus",mission:"Vous embarquez un produit et gardez sa connaissance sourcée, vérifiée et à jour.",lieux:{web:true,code:true,jg:false},droits:["owner"],once:["p1","p13"],daily:["p14","p15","p19"],gates:{}},
+    {id:"regles",av:"RÈG",nom:"Responsable des règles",mission:"Vous nommez les décideurs des gates et réglez contrôles, critères et exceptions.",lieux:{web:true,code:false,jg:false},droits:["owner"],once:["p1","p16"],daily:["p17","p19"],gates:{}},
+    {id:"mgr",av:"MGR",nom:"Manager",mission:"Vous suivez l'avancement des produits de vos équipes, sans rien modifier.",lieux:{web:true,code:false,jg:false},droits:["lecteur"],once:["p1"],daily:["p19","p4"],gates:{}},
+    {id:"sponsor",av:"SP",nom:"Sponsor",mission:"Vous suivez l'avancement du programme et la couverture des produits, sans rien modifier.",lieux:{web:true,code:false,jg:false},droits:["lecteur"],once:["p1"],daily:["p19","p4"],gates:{}},
+    {id:"secu",av:"SÉC",nom:"Sécurité",mission:"Vous contrôlez les accès, les refus d'accès et ce qui a été écrit au nom de qui.",lieux:{web:true,code:false,jg:false},droits:["auditeur"],once:["p1"],daily:["p20"],gates:{}},
+    {id:"dpo",av:"DPO",nom:"DPO",mission:"Vous vérifiez que chaque écriture est attribuée à une personne et qu'aucune donnée personnelle ne circule.",lieux:{web:true,code:false,jg:false},droits:["auditeur"],once:["p1"],daily:["p20"],gates:{}}
+  ];
+  var NOMS={ops:"Exploitation"};ROLES.forEach(function(r){NOMS[r.id]=r.nom});
+
+  // Commandes et gestes du guide, rangés par procédure (p) : un rôle voit ceux de ses procédures (once, daily),
+  // plus ceux qui le nomment (r) ; « only » restreint une ligne à certains rôles. web = un geste, pas une commande.
+  var CMDS=[
+    {p:"p1",k:"Se connecter",web:1,w:"Webapp",d:"Compte de l'organisation ou compte local. La session dure 8 heures."},
+    {p:"p1",k:"Menu utilisateur › Mes droits",web:1,w:"Webapp",d:"Vos rôles par nœud, et d'où ils viennent. Un rôle donné sur un regroupement vaut pour tous ses produits."},
+    {p:"p2",k:"git apply --index <chemin>/<dépôt>.nexus.patch",w:"Terminal",d:"Pose l'instantané reçu de l'équipe plateforme, sur une branche (git switch -c nexus/premier-instantane) ; puis MR, relecture, fusion.",s:"même geste pour les tests de caractérisation"},
+    {p:"p2",k:"- local: .nexus/ci/gate-check.gitlab-ci.yml",w:".gitlab-ci.yml",d:"Inclut le composant gate-check dans la CI (sous include:)."},
+    {p:"p2",k:"NEXUS_GITLAB_TOKEN",web:1,w:"GitLab",d:"Paramètres › CI/CD › Variables : variable masquée, jeton de projet à portée read_api.",s:"signature : NEXUS_SNAPSHOT_KEYS et NEXUS_REQUIRE_SIGNATURE=1 au niveau du groupe ; NEXUS_FIGMA_TOKEN facultatif"},
+    {p:"p2",k:"Règles d'approbation et CODEOWNERS",web:1,w:"GitLab",d:"Appliquer les règles de .nexus/approvals/rules.yaml et copier son CODEOWNERS à la racine."},
+    {p:"p2",k:".mcp.json · .claude/commands/ · .claude/skills/",web:1,w:"Dépôt",d:"Générés par l'équipe plateforme, commités par MR : toute l'équipe en profite."},
+    {p:"p3",k:"Installer mon poste",web:1,w:"Webapp",d:"Télécharger le paquet nexus-local, vérifier son empreinte SHA-256, l'installer avec la commande uv tool install affichée."},
+    {p:"p3",k:"SPECKIT_GITLAB_TOKEN=<votre jeton personnel GitLab>",w:"~/.config/nexus-local/.env",d:"Votre jeton GitLab personnel (read_api), pour que Claude lise la CI de vos MR. Hors de tout dépôt."},
+    {p:"p3",k:"nexus-local jira access",w:"Terminal",d:"Repli REST de Jira : l'accès est-il configuré, le jeton passe-t-il ?"},
+    {p:"p3",k:"/mcp › nexus › Authenticate",w:"Claude Code",d:"Se connecter au central à votre nom ; /mcp montre aussi les serveurs connectés."},
+    {p:"p3",k:"nexus-local --repo . login",w:"Terminal",d:"Connecte ce poste au central à votre nom, une fois. nexus-local --repo . logout coupe cet accès."},
+    {p:"p3",k:"appelle l'outil snapshot_status du serveur nexus-local",w:"Claude Code",d:"Votre produit, la date de l'instantané, s'il est signé, périmé ou modifié."},
+    {p:"p3",k:"nexus-local --repo . status",w:"Terminal",d:"L'état de l'instantané, hors de Claude Code."},
+    {p:"p3",k:"claude mcp reset-project-choices",w:"Terminal",d:"Si vous avez refusé les serveurs au premier lancement ; puis relancez Claude Code."},
+    {p:"p4",k:"Explorer › Interroger l'existant",web:1,w:"Webapp",d:"Choisir le nœud, poser la question en langage courant, lire statut, sources et questions ouvertes, copier la réponse sourcée dans le ticket.",s:"un résultat vide sur un produit non couvert veut dire « le Nexus ne sait pas », pas « ça n'existe pas »"},
+    {p:"p5",k:"Ticket Besoin",web:1,w:"Jira",d:"Cinq rubriques (problème, utilisateurs, résultat attendu, périmètre, contraintes et données) et une décision de priorité.",s:"gabarit dans le guide"},
+    {p:"p5",k:"Étant donné <contexte>, quand <action>, alors <résultat observable>.",web:1,w:"Jira",d:"La forme d'un critère d'acceptation. Un chiffre plutôt qu'un adjectif."},
+    {p:"p5",k:"/gate g1 <clé>",w:"Claude Code",d:"Un avis avant la revue, critère par critère. Rien n'est consigné au central ; la décision reste la transition du ticket."},
+    {p:"p5",k:"/need <intuition | clé>",w:"Claude Code",d:"Découvre l'existant puis aide à formuler un besoin prêt pour G1, avec l'avis de la gate. La décision reste au Product Manager."},
+    {p:"p5",k:"formulate-business-intent · prepare-specification",w:"Claude Code",d:"Skills : une intention claire, testable et traçable ; un brouillon de spécification métier. Ils aident à rédiger, sans rien publier."},
+    {r:["pm","po"],grp:"Comprendre l'existant et préparer le besoin",k:"Transition « Ready to Spec » ou « Retour au demandeur »",web:1,w:"Jira",d:"La décision de G1, par le PO ou le PM."},
+    {r:["pm","po"],grp:"Suivre et auditer",k:"Transition Continue, Ready to spec ou Retire",web:1,w:"Jira",d:"La décision de G5 ; G6 se décide aussi par une transition du ticket."},
+    {p:"p6",k:"Explorer › Questions ouvertes",web:1,w:"Webapp",d:"Filtrer « ouverte », renseigner la nature de la réponse, la décision, qui, la date, la source. Ctrl + Entrée enregistre et passe à la suivante.",s:"vous ne savez pas : Reportée, ne devinez pas"},
+    {p:"p6",k:"liste mes questions ouvertes · réponds à la question <clé>",w:"Claude Code",d:"La même chose depuis Claude Code connecté au central."},
+    {p:"p7",k:"Explorer › Produit › Référentiels",web:1,w:"Webapp",d:"Une source publiée d'abord, puis le référentiel (OKR, persona, design, intention) en brouillon, relu par le responsable métier.",s:"publier est une action séparée : droit *-publisher"},
+    {p:"p7",k:"define-persona",w:"Claude Code",d:"Skill : définit ou révise un persona à partir de sources Nexus, en séparant faits observés et hypothèses."},
+    {p:"p7",k:"Corpus › Sources › Figma",web:1,w:"Webapp",d:"Connecter Figma (lecture seule, à votre nom), désigner le design system qui fait foi, lier les maquettes des parcours clés.",s:"rôle ux, ou owner"},
+    {p:"p8",k:"/tickets [vue] [--tout]",w:"Claude Code",d:"Vos tickets ouverts, 10 par page, colonne « Prêt ? » indicative ; un numéro ou une clé pour choisir.",s:"vues : ouverts, bugs, a-faire, bloques, sprint, recents --jours 7 ; raccourcis /mes-tickets, /bugs, /a-prendre, /bloques (la liste des commandes du guide les écrit /my-tickets, /unassigned, /blocked)"},
+    {p:"p8",k:"/existant <sujet>",w:"Claude Code",d:"Ce que le système fait déjà, avec statut et sources.",s:"la liste des commandes du guide l'écrit /existing"},
+    {p:"p8",k:"/ticket <clé>",w:"Claude Code",d:"Le verdict (prêt, à compléter, non prêt), ce qui manque, puis le brief : règles, capacité, extraits sourcés, avertissements."},
+    {p:"p8",k:"/implement <clé>",w:"Claude Code",d:"Branche feature/<clé>-…, code par petits incréments, contrôles après chacun, spec amendée, avis de G3. Rien n'est poussé."},
+    {p:"p8",k:"appelle l'outil code_checks_config",w:"Claude Code",d:"Quels contrôles de code s'appliquent, et d'où ils viennent."},
+    {p:"p9",k:"/parcours <clé>",w:"Claude Code",d:"Vérifie le ticket, dit où vous en êtes dans Spec Kit et prépare la commande suivante. Relancez-la à chaque étape.",s:"la liste des commandes du guide l'écrit /journey"},
+    {p:"p9",k:"/speckit-specify · /speckit-clarify · /speckit-plan",w:"Claude Code",d:"La spec (avec l'en-tête Nexus), ses zones floues, le plan de conception."},
+    {p:"p9",k:"/speckit-tasks · /speckit-analyze · /speckit-implement · /speckit-converge",w:"Claude Code",d:"Les tâches (les contrôles en dernier), la cohérence, le code, puis l'écart avec la spec."},
+    {p:"p9",k:"lance code_checks · lance code_checks puis gate_check sur g3",w:"Claude Code",d:"Les contrôles après chaque incrément ; l'avis de G3 avant de livrer."},
+    {p:"p10",k:"/gate g3 [MR]",w:"Claude Code",d:"L'avis de la machine critère par critère, avec l'action attendue et les personnes à engager. C'est un avis."},
+    {p:"p10",k:"## Plan d'activation",web:1,w:"MR",d:"Dans la description de la MR : ce qui est livré, le flag et comment il s'ouvre.",s:"gabarit dans le guide"},
+    {p:"p10",k:"/deliver <clé>",w:"Claude Code",d:"Relance contrôles et avis de G3, pousse la branche, ouvre la MR, lit la CI (3 tours au plus), commente et fait la transition Jira en votre nom.",s:"rouge ou NO-GO : ne pousse pas"},
+    {p:"p10",k:"Fusionner la MR",web:1,w:"GitLab",d:"Vous-même, une fois les approbations obtenues. Claude ne fusionne jamais."},
+    {p:"p11",k:"Résumé gate-check",web:1,w:"GitLab",d:"Dans la MR : les critères en échec, ce qui attend qui. Puis le diff et la spec amendée, et le plan d'activation."},
+    {p:"p11",k:"Approuver la MR",web:1,w:"GitLab",d:"Votre approbation compte si vous êtes nommé approbateur ; celle de l'auteur ou d'un agent ne compte jamais. Après un nouveau push, réapprouvez."},
+    {p:"p11",k:"NO-GO g3:<critère> — <action attendue> — @<personne à engager>",w:"GitLab",d:"Refuser en commentaire, avec la ligne que propose le résumé."},
+    {p:"p11",only:["qa"],k:"Pilotage › Qualité des specs › Tests en CI",web:1,w:"Webapp",d:"Les tests de caractérisation. Un scénario rouge signale une spec fausse : ouvrez une question (P6) plutôt que de corriger le test."},
+    {p:"p12",only:["dg"],k:"DÉROGATION g3:<critère> — <motif> — jusqu'au AAAA-MM-JJ — approuvée par @<moi>",w:"GitLab",d:"Déroger à un critère bloquant : commenter, puis approuver la MR. Decision Guarantor seulement."},
+    {p:"p12",only:["dg"],k:"ATTESTATION g3:<critère> — @<moi>",w:"GitLab",d:"Attester en périmètre PCI ou CAB : commenter, puis approuver la MR."},
+    {p:"p12",k:"Label gate-escalade",web:1,w:"GitLab",d:"Escalader ; l'escalade est levée par l'approbation du Decision Guarantor donnée après."},
+    {p:"p12",k:"Règles › Passages",web:1,w:"Webapp",d:"Votre décision a-t-elle été retenue, sinon le motif ; les dérogations en cours ; les statistiques par gate."},
+    {p:"p13",k:"Explorer › Produit › État › Modifier",web:1,w:"Webapp",d:"Équipe propriétaire, dépôts, projet Jira, espace Confluence, criticité, classe de données, pile, périmètre PCI ou CAB."},
+    {p:"p13",k:"Corpus › Sources",web:1,w:"Webapp",d:"Un onglet par source : Confluence, Notion, documents, Figma."},
+    {p:"p13",k:"Corpus › Accès › Rôles d'accès",web:1,w:"Webapp",d:"Ajouter chaque personne, son rôle, éventuellement une date de fin."},
+    {p:"p14",k:"/capacites",w:"Claude Code",d:"La carte des capacités métier (8 à 20), à valider avec le Tech Lead et le PO.",s:"la liste des commandes du guide l'écrit /capabilities"},
+    {p:"p14",k:"/spec-capacite <NNN> · /tests-capacite <NNN>",w:"Claude Code",d:"La spec du comportement actuel, chaque affirmation avec sa preuve ; puis ses tests de caractérisation.",s:"la liste des commandes du guide les écrit /capability-spec et /capability-tests"},
+    {p:"p14",k:"make verify-specs TEAMS=<équipe>",w:"Terminal",d:"Jusqu'à zéro preuve cassée."},
+    {p:"p14",k:"/integrer-reponses <NNN> · /constitution",w:"Claude Code",d:"Intégrer les réponses aux questions ouvertes ; les principes de l'équipe tirés des conventions observées.",s:"la liste des commandes du guide écrit /merge-answers"},
+    {p:"p15",k:"Corpus › À valider",web:1,w:"Webapp",d:"Ce que les postes ont remis : accepter ou refuser chaque élément, avec un motif."},
+    {p:"p15",k:"Corpus › Couverture de la collecte",web:1,w:"Webapp",d:"Sources et délégations : relancer les délégués avant l'échéance."},
+    {p:"p15",k:"Pilotage › Qualité des specs › Preuves",web:1,w:"Webapp",d:"Les preuves cassées : reprendre la spec."},
+    {p:"p16",k:"Règles › Rôles de gouvernance",web:1,w:"Webapp",d:"Pour chaque rôle des gates, la personne avec son compte GitLab et son compte Jira. Un seul Decision Guarantor par nœud."},
+    {p:"p17",k:"Règles › Contrôles",web:1,w:"Webapp",d:"Ajouter ou ajuster un contrôle de code ; pour un contrôle hérité, renseigner l'approbateur de l'exception."},
+    {p:"p17",k:"Règles › Quality gates",web:1,w:"Webapp",d:"Ajouter un critère : méthode, bloquant ou avertissement, action en cas de refus, rôle à engager.",s:"un critère ajouté avertit 30 jours avant de bloquer"},
+    {p:"p18",k:"nexus-local --repo . snapshot pull",w:"Terminal",d:"Tire la dernière version de l'instantané, vérifie empreintes et signature, la commite sur une branche, sans pousser. Puis MR, relecture, fusion."},
+    {p:"p19",k:"Pilotage › Observatoire",web:1,w:"Webapp",d:"Où en est chaque produit, étape par étape ; mise à jour en direct.",s:"une étape sans information est « non déclarée » : ce n'est pas un succès"},
+    {p:"p19",k:"Pilotage › Qualité des specs",web:1,w:"Webapp",d:"Les specs sont-elles prouvées ? Leurs tests passent-ils en CI ?"},
+    {p:"p19",k:"Pilotage › Statistiques",web:1,w:"Webapp",d:"Tickets, délais, fraîcheur ; chaque graphique a son tableau."},
+    {p:"p20",k:"Audit › Journal d'audit",web:1,w:"Webapp",d:"Connexions, attributions et retraits de rôles, réponses, changements de configuration, refus d'accès."},
+    {p:"p20",k:"Audit › Écritures déléguées",web:1,w:"Webapp",d:"Ce qui a été écrit au nom d'une personne, avec cible, lien et état déclaré par le poste : vérifiez par le lien."}
+  ];
+  // Les chapitres du guide
+  var GROUPES=[["Démarrer",["p1","p2","p3"]],["Comprendre l'existant et préparer le besoin",["p4","p5","p6","p7"]],["Construire et livrer",["p8","p9","p10","p11","p12"]],["Tenir le Nexus à jour",["p13","p14","p15","p16","p17","p18"]],["Suivre et auditer",["p19","p20"]]];
+
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}).replace(/ ([:;?!»])/g," $1").replace(/« /g,"« ")};
+  var role=null;
+  function procs(r){return r.once.concat(r.daily.filter(function(p){return r.once.indexOf(p)<0}))}
+  function voit(c,r){
+    if(c.only&&c.only.indexOf(r.id)<0)return false;
+    return (c.p&&procs(r).indexOf(c.p)>=0)||(c.r&&c.r.indexOf(r.id)>=0);
+  }
+
+  // Choix du rôle : obligatoire, par familles ; ensuite le rôle reste affiché en haut de page (pastille et bouton « Changer »)
+  function roleButtons(){return ROLES.map(function(r){return '<button class="rbtn" type="button" data-pick="'+r.id+'" aria-pressed="false">'+esc(r.nom)+'</button>'}).join("")}
+  var choix=document.querySelector("[data-choix]");
+  // Le rôle de l'adresse ou mémorisé est seulement suggéré : il faut cliquer sa carte
+  var suggere=null;
+  function renderChoix(){document.querySelector("[data-choix-roles]").innerHTML=FAMILLES.map(function(f){
+    return '<h3 class="famille">'+esc(f[0])+'</h3><div class="choix-g">'+f[1].map(function(id){var r=ROLES.filter(function(x){return x.id===id})[0];
+      return '<button type="button" class="rcarte'+(r.id===suggere?" suggere":"")+'" data-pick="'+r.id+'" data-entree title="'+esc(r.mission)+'">'+(r.id===suggere?'<span class="sug">Votre rôle ?</span>':'')+'<span class="av">'+esc(r.av)+'</span><b>'+esc(r.nom)+'</b></button>'}).join("")+'</div>'}).join("");}
+  function porte(){
+    var sans=!role;
+    choix.hidden=!sans;
+    document.querySelector(".maintabs").hidden=sans;
+    document.querySelector("[data-contenu]").hidden=sans;
+    var moi=document.querySelector("[data-moi]");
+    moi.hidden=sans;
+    if(role){document.querySelector("[data-moi-av]").textContent=role.av;document.querySelector("[data-moi-nom]").textContent=role.nom}
+  }
+  function pickPrompt(txt){return '<div class="pick"><p>'+txt+'</p><div class="roles">'+roleButtons()+'</div></div>'}
+  function pLink(p){return '<a href="'+GUIDE+'#'+p+'">'+p.toUpperCase()+'</a>'}
+
+  // Mes commandes : celles des procédures du rôle, par chapitre du guide ; toutes sur demande
+  var showAll=false;
+  function renderCmds(){
+    var box=document.querySelector("[data-cmd-body]");
+    if(!role){box.innerHTML=pickPrompt("Choisissez votre rôle : vous ne verrez que vos commandes.");return}
+    var html='<div class="forrole"><span class="badge">'+esc(role.nom)+'</span><label><input type="checkbox" data-all'+(showAll?" checked":"")+'> Voir aussi les commandes des autres rôles</label></div>';
+    html+='<div class="filter"><input type="search" data-q placeholder="Chercher : livrer, spec, Jira, connexion…" aria-label="Chercher une commande"><span data-count></span></div><div data-groups>';
+    GROUPES.forEach(function(g){
+      var rows=CMDS.filter(function(c){return (c.p?g[1].indexOf(c.p)>=0:c.grp===g[0])&&(showAll||voit(c,role))});
+      if(!rows.length)return;
+      // « Démarrer » est déjà déroulé dans S'installer : replié ici
+      html+='<details class="cgroup"'+(g[0]==="Démarrer"?"":" open")+'><summary><h3>'+esc(g[0])+'</h3></summary><div class="clist">'+rows.map(function(c){
+        var d=premiere(c.d),en=c.s&&/^la liste des commandes du guide (?:l'|les )?écrit (.+)$/.exec(c.s);
+        var plus=(d[1]?d[1]:"")+(c.s&&!en?(d[1]?" ":"")+c.s:"");
+        return '<div class="crow"'+(plus?' title="'+esc(c.d+(c.s&&!en?" ("+c.s+")":""))+'"':'')+'><span class="k'+(c.web?" w":"")+'">'+esc(c.k)+(en?' <sup class="en" title="'+esc(c.s)+'">'+esc(en[1])+'</sup>':'')+'</span><span class="d">'+esc(d[0])+'</span><span class="where">'+esc(c.w)+(c.p?' · '+pLink(c.p):'')+'</span></div>'}).join("")+'</div></details>';
+    });
+    html+='</div>';
+    box.innerHTML=html;
+  }
+  // Une description coupée à sa première phrase : [la phrase, le reste]
+  function premiere(t){var m=/^(.+?[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])/.exec(t);return m?[m[1],t.slice(m[0].length)]:[t,""]}
+  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+  function filter(){
+    var v=norm(document.querySelector("[data-q]").value.trim()),n=0;
+    document.querySelectorAll("[data-groups] .crow").forEach(function(r){var ok=!v||norm(r.closest(".cgroup").querySelector("h3").textContent+" "+r.textContent).indexOf(v)>=0;r.hidden=!ok;if(ok)n++});
+    document.querySelectorAll("[data-groups] .cgroup").forEach(function(g){g.hidden=!g.querySelector(".crow:not([hidden])");if(v&&!g.hidden)g.open=true});
+    document.querySelector("[data-count]").textContent=v?n+" résultat"+(n>1?"s":""):"";
+  }
+  document.addEventListener("input",function(e){if(e.target.matches("[data-q]"))filter()});
+  document.addEventListener("change",function(e){if(e.target.matches("[data-all]")){showAll=e.target.checked;renderCmds()}});
+
+  // Mon rôle : la carte du guide (mission, lieux, droits, procédures) et ce que le rôle fait aux gates
+  var GATE_NOMS={g1:"Ready to Spec",g2:"Ready to Build",g3:"Ready to Release",g4:"Released and Observable",g5:"Opportunity or Retire",g6:"Retirement Scoped"};
+  function lieu(v,l){return '<span class="chip '+(v?"on":"off")+'">'+l+'</span>'}
+  function procList(list){return '<div class="plist">'+list.map(function(p){return '<a href="'+GUIDE+'#'+p+'"><b>'+p.toUpperCase()+'</b>'+esc(PROCS[p][0])+'<small>'+esc(PROCS[p][1])+'</small></a>'}).join("")+'</div>'}
+  function renderRole(){
+    var box=document.querySelector("[data-role-body]");
+    if(!role){box.innerHTML=pickPrompt("Choisissez votre rôle pour ouvrir sa carte.");return}
+    var r=role,gk=Object.keys(r.gates);
+    box.innerHTML='<article class="role" aria-labelledby="role-title">'+
+      '<div class="rt"><span class="av">'+esc(r.av)+'</span><h3 id="role-title">'+esc(r.nom)+'</h3></div>'+
+      '<p class="mission">'+esc(r.mission)+'</p>'+
+      '<div class="grid2"><div><span class="cap">Où vous travaillez</span><div class="chips">'+lieu(r.lieux.web,"Webapp")+lieu(r.lieux.code,"Claude Code")+lieu(r.lieux.jg,"Jira · GitLab")+'</div></div>'+
+      '<div><span class="cap">Droits</span><div class="chips">'+r.droits.map(function(d){return '<span class="chip on">'+esc(d)+'</span>'}).join("")+'</div></div></div>'+
+      '<div class="grid2"><div><span class="cap">Une fois</span>'+procList(r.once)+'</div><div><span class="cap">Au quotidien</span>'+procList(r.daily)+'</div></div>'+
+      '<div class="moments"><span class="cap">Aux gates</span>'+(gk.length?'<ul class="list">'+gk.map(function(g){return '<li><a href="'+GUIDE+'#gate-'+g+'"><b>'+g.toUpperCase()+'</b> '+esc(GATE_NOMS[g])+'</a>&nbsp;: '+esc(r.gates[g])+'</li>'}).join("")+'</ul>':'<p>Votre rôle ne décide ni n\'approuve aucune gate.</p>')+'</div>'+
+      '<div class="cta"><a href="'+GUIDE+'#parcours-'+r.id+'">Ouvrir votre parcours dans le guide</a><button type="button" class="ghost" data-go="commandes">Voir mes commandes</button></div>'+
+      '</article>';
+  }
+
+  // Installation : les blocs « Démarrer » du guide qui concernent le rôle (P1 pour tous, P2 Tech Lead, P3 Dev, QA, Tech Lead)
+  var LIGNES=[].slice.call(document.querySelectorAll("[data-droits-autres] tr"));
+  function markReco(){
+    var blocs=[].slice.call(document.querySelectorAll(".iblock"));
+    blocs.forEach(function(b){var pour=b.dataset.pour.split(" ");b.hidden=!(pour.indexOf("tous")>=0||(role&&pour.indexOf(role.id)>=0))});
+    var jg=document.querySelector("[data-jg]");if(jg)jg.hidden=!(role&&role.lieux.jg);
+    var vis=document.querySelector("[data-droits]"),autres=document.querySelector("[data-droits-autres]");
+    LIGNES.forEach(function(tr){var m=!!role&&role.droits.indexOf(tr.dataset.d)>=0;tr.classList.toggle("moi",m);(m?vis:autres).appendChild(tr)});
+    if(!role)return;
+    var etapes=["p1","p2","p3"].filter(function(p){return role.once.indexOf(p)>=0});
+    document.querySelector("[data-voie]").innerHTML='<p class="voie-t"><span class="cap">Pour vous, '+esc(role.nom)+'</span>'+etapes.map(function(p){return '<b>'+p.toUpperCase()+'</b> '+esc(PROCS[p][0].toLowerCase())}).join(", puis ")+'.</p>'+
+      '<p class="voie-a">Droits&nbsp;: '+role.droits.map(esc).join(", ")+(role.droits.some(function(d){return d.indexOf("nommé")>=0})?'. Être nommé se fait dans Règles › Rôles de gouvernance, par le Responsable des règles (P16).':'.')+'</p>';
+  }
+
+  // Onglets principaux, suivis dans l'adresse (#commandes) avec le rôle (?role=po)
+  var mtabs=[].slice.call(document.querySelectorAll(".mtab"));
+  function name(t){return t.getAttribute("aria-controls").slice(6)}
+  function current(){var t=mtabs.filter(function(t){return t.getAttribute("aria-selected")==="true"})[0];return t?name(t):"essentiel"}
+  // L'état de l'écran : le rôle (null = écran de choix) et l'onglet. Il vit dans l'adresse et dans history.state.
+  function etat(){return {role:role?role.id:null,onglet:current()}}
+  function ecrire(pousser){
+    try{var e=etat(),u=new URL(location.href);
+      if(e.role){u.searchParams.set("role",e.role);u.hash=e.onglet}else{u.searchParams.delete("role");u.hash=""}
+      history[pousser?"pushState":"replaceState"](e,"",u)}catch(x){}
+  }
+  // Le seul point qui modifie l'écran ; pousser = une entrée d'historique de plus
+  var pret=false;
+  function aller(e,o){
+    o=o||{};
+    var avant=etat();
+    // Sur l'écran de choix, le rôle quitté est la carte mise en avant (Changer, Retour)
+    if(avant.role&&!e.role){suggere=avant.role;renderChoix()}
+    // Le rôle ne se reconstruit que s'il change : la recherche, les groupes ouverts et les « Détails » survivent à un changement d'onglet
+    if(!pret||e.role!==avant.role)setRole(e.role);
+    pret=true;
+    show(e.onglet,o.scroll);
+    var apres=etat();
+    // Pas d'entrée d'historique en double si l'écran ne change pas
+    ecrire(!!o.pousser&&(apres.role!==avant.role||apres.onglet!==avant.onglet));
+    if(o.haut)window.scrollTo(0,0);
+  }
+  function show(id,scroll){
+    if(!mtabs.some(function(t){return name(t)===id}))id="essentiel";
+    mtabs.forEach(function(t){var on=name(t)===id;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on});
+    if(scroll){var nav=document.querySelector(".maintabs");var y=nav.parentNode===document.body?nav.offsetTop:0;if(window.scrollY>y)window.scrollTo(0,y)}
+  }
+  mtabs.forEach(function(t,i){
+    t.addEventListener("click",function(){aller({role:role&&role.id,onglet:name(t)},{pousser:true,scroll:true})});
+    t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=mtabs[(i+d+mtabs.length)%mtabs.length];aller({role:role&&role.id,onglet:name(n)},{pousser:true});n.focus()}});
+  });
+
+  // Choix du rôle : mémorisé, et dans l'adresse
+  function setRole(id){
+    role=ROLES.filter(function(r){return r.id===id})[0]||null;
+    try{if(role)localStorage.setItem("cn-decouvrir-role",role.id)}catch(e){}
+    renderCmds();renderRole();renderGates();renderStation();markReco();
+    document.querySelectorAll("[data-pick]").forEach(function(b){b.setAttribute("aria-pressed",String(!!role&&b.dataset.pick===role.id))});
+    porte();
+  }
+
+  document.addEventListener("click",function(e){
+    var p=e.target.closest("[data-pick]");if(p){var entree=p.hasAttribute("data-entree");aller({role:p.dataset.pick,onglet:entree?(demande||"essentiel"):current()},{pousser:true,haut:entree});return}
+    if(e.target.closest("[data-changer]")){aller({role:null,onglet:current()},{pousser:true,haut:true});return}
+    var g=e.target.closest("[data-go]");if(g){aller({role:role&&role.id,onglet:g.dataset.go},{pousser:true,scroll:true});return}
+    var b=e.target.closest(".copy");
+    if(b){var txt=b.parentNode.querySelector("pre").textContent;
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier"},1500)},function(){});return}
+    var t=e.target.closest(".term");
+    document.querySelectorAll('.term[aria-expanded="true"]').forEach(function(o){if(o!==t)o.setAttribute("aria-expanded","false")});
+    if(t)t.setAttribute("aria-expanded",String(t.getAttribute("aria-expanded")!=="true"));
+  });
+
+
+  // Le voyage : une station par gate, en quatre étapes (le moment, l'avis de la machine, la décision, ce qu'il faut retenir).
+  // Qui fait quoi, quand, sur quel objet, et les critères : les fiches de gate et la vue d'ensemble du guide.
+  // Le ticket MED-42 et la médiathèque sont un exemple fictif.
+  // qui : mènent (rôles), la machine, décident (rôles), note ; doc : l'objet jugé, rows [titre, valeur, 1 si insuffisant] ;
+  // crit : [verdict du critère (pass, fail, non-évalué, en-attente), critère, précision] ; choix : [id, libellé, précision, ok|warn, titre, paragraphes].
+  var A_VENIR="Définie dans le central ; ses contrôles automatiques existent sur des preuves fournies, mais leur lecture des vrais systèmes et l'écran « À décider » restent à venir.";
+  var STATIONS=[
+    {g:"g1",phase:"Besoin",nom:"Ready to Spec",q:"Le besoin est-il assez clair pour être spécifié ?",
+     intro:"Le ticket Besoin et ses cinq rubriques sont jugés quand le PO le passe à « Soumettre à G1 » dans Jira.",
+     statut:["","À venir",A_VENIR+" L'avis avant de soumettre se demande par /gate g1."],
+     criteres:"fields-complete · verifiable-problem · context-indexed · data-availability · reuse-candidate · priority-owner",
+     qui:{menent:["pm","po","ux"],decident:["pm","po"],note:"Par la transition Jira « Ready to Spec » (GO) ou « Retour au demandeur » (NO-GO).",machine:"/gate g1 : un avis sur le ticket, sur le poste. G1 est évaluée au central."},
+     moment:["PM","Le PM a écrit le ticket Besoin, le PO y a mis les critères d'acceptation. Avant de le soumettre à G1, ils demandent un avis.",
+       {key:"MED-42",titre:"Prolonger un emprunt depuis l'application",type:"Besoin",rows:[["1. Problème","38 % des appels à l'accueil concernent une prolongation (relevé d'octobre, 1 240 appels). L'usager doit appeler aux heures d'ouverture."],["2. Utilisateurs","Usagers inscrits qui empruntent au moins une fois par mois, environ 9 000 personnes."],["3. Résultat attendu","Rendre la prolongation plus simple et plus rapide pour les usagers.",1],["4. Périmètre","Inclus : livres et BD. Exclus : nouveautés réservées. Capacité existante « Compte usager », trouvée par Interroger l'existant."],["5. Contraintes et données","Règles de prêt : disponible. Historique des emprunts : disponible."],["Décision de priorité","Haute, justifiée par le volume d'appels, portée par la responsable du service aux usagers, le 2 décembre."]]},
+       "Lisez le ticket. Une rubrique vous paraît-elle insuffisante ?"],
+     avis:["Dans Claude Code : <code>/gate g1 MED-42</code>. Il lit le ticket avec le MCP Jira (sinon jira_issue de nexus-local) et juge critère par critère.","/gate g1 MED-42",
+       [["fail","fields-complete","« Résultat attendu » n'a ni indicateur, ni cible avec unité, ni échéance"],["pass","verifiable-problem","un constat chiffré et daté"],["pass","reuse-candidate","la capacité existante « Compte usager » est citée"],["pass","data-availability","chaque donnée a son statut"],["pass","priority-owner","un responsable nommé et une date"]],
+       ["Un avis, pas une décision","C'est un avis sur le poste : rien n'est consigné au central, et la décision reste la transition du ticket."]],
+     decide:["PM","Vous décidez G1 (le PO ou le PM). Le ticket passe-t-il ?",[
+       ["go","GO","transition « Ready to Spec »","warn","GO, avec une rubrique insuffisante",["La machine ne décide pas : la transition vous appartient. Mais « plus simple et plus rapide » est l'exemple d'insuffisant que donne le gabarit du ticket Besoin.","À G5, les résultats seront confrontés aux promesses de G1 : sans indicateur ni cible, rien à confronter."]],
+       ["nogo","NO-GO","transition « Retour au demandeur »","ok","NO-GO, avec le critère nommé",["Le ticket revient à la phase d'avant, avec le critère nommé : « Résultat attendu » sans indicateur, cible ni échéance.","Complété (indicateur, cible avec unité, échéance, méthode de mesure), il repasse G1. GO : /speckit-specify part du ticket."]]]],
+     retenir:[["Le ticket Besoin a <b>cinq rubriques</b> et une décision de priorité. Une valeur inconnue s'écrit comme telle, avec l'action pour l'obtenir.","<b>Un chiffre plutôt qu'un adjectif</b> : « plus simple et plus rapide » est l'exemple d'insuffisant du gabarit.","<code>/gate g1</code> donne un <b>avis</b> ; <b>le PO ou le PM décide</b> par la transition du ticket.","À chaque gate, un NO-GO <b>renvoie à la phase d'avant</b>, avec le critère nommé."],
+       [["p5","P5 · Écrire un ticket prêt"],["ticket-besoin","le gabarit du ticket Besoin"],["gate-g1","la fiche de G1"]]]},
+
+    {g:"g2",phase:"Spécifier",nom:"Ready to Build",q:"La spec est-elle assez précise pour construire ?",
+     intro:"Une MR modifie specs/ : la spec et son en-tête sont jugés sur la merge request.",
+     statut:["part","En cours","Évaluée en partie, sur une MR qui modifie une spec : contrôles déterministes et maquettes Figma en CI ; le juge n'est pas branché."],
+     criteres:"acceptance-assertions · pinned-versions · api-contract · nfr-quantified · spec-grid · definition-of-ready",
+     qui:{menent:["tl","dev","po","ux"],decident:["po","ux","tl","appr"],note:"Les approbations de la MR de spec : PO, UX, Tech Lead, architecte. Le Decision Guarantor arbitre une escalade.",machine:"Le job gate-check de la CI évalue la MR à chaque push."},
+     moment:["TL","MED-42 est passé G1. Avec /parcours MED-42, le Tech Lead a lancé /speckit-specify, puis l'équipe /speckit-clarify et /speckit-plan. La spec part en merge request.",
+       {key:"MR !17",titre:"specs/042-prolonger-emprunt/spec.md",type:"Spec",rows:[["Critère d'acceptation","CA-01 : Étant donné un livre emprunté et non réservé, quand l'usager demande une prolongation, alors la date de retour recule de 21 jours."],["Exigence non fonctionnelle","La prolongation doit être rapide.",1],["Maquette","Écran « Mes emprunts », Figma, version 14 épinglée, nœud cité."],["Contrat d'API","POST /emprunts/{id}/prolongation, dans openapi.yaml."],["Grille de spécification","Une question et sa réponse par discipline."]]},
+       "Une exigence vous paraît-elle impossible à vérifier ?"],
+     avis:["À chaque push, le job <code>gate-check</code> évalue la MR ; son widget de tests montre des cas « G2 · critère ».","gate-check sur la MR !17",
+       [["pass","acceptance-assertions","étant donné, quand, alors"],["pass","pinned-versions","la maquette existe à la version épinglée"],["pass","api-contract","décrit et cité"],["fail","nfr-quantified","« rapide » n'a ni métrique, ni cible avec unité"],["pass","spec-grid","une réponse par discipline"]],
+       ["La ligne est prête","Le résumé du job gate-check propose les lignes de décision déjà remplies : copiez-les."]],
+     decide:["UX","Vous approuvez la MR de spec, avec le PO, le Tech Lead et l'architecte. Que faites-vous ?",[
+       ["ok","Approuver la MR","les autres critères passent","warn","Votre approbation laisse passer un critère en échec",["« Rapide » ne se vérifie pas : une exigence non fonctionnelle a une métrique, une cible avec unité et une vérification.","L'exemple du guide : « le paiement aboutit en moins de 3 secondes pour 95 % des cas »."]],
+       ["nogo","NO-GO g2:nfr-quantified","en commentaire","ok","Refus motivé, la spec est amendée",["Vous commentez avec la ligne proposée : NO-GO g2:nfr-quantified — chiffrer le temps de réponse — @<personne à engager>.","La spec est amendée et poussée : gate-check repasse. Une approbation antérieure au dernier commit ne compte plus : chacun réapprouve. GO : la spec est fusionnée, le ticket passe « Ready for Dev »."]]]],
+     retenir:[["G2 se décide <b>sur la MR de spec</b>, par ses approbations : PO, UX, Tech Lead, architecte.","<b>gate-check</b> évalue chaque push ; une approbation antérieure au dernier commit ne compte plus.","Une exigence non fonctionnelle a <b>une métrique, une cible avec unité, une vérification</b>.","Chaque maquette citée existe <b>à la version épinglée</b>, avec le nœud cité."],
+       [["p9","P9 · Ticket avec Spec Kit"],["en-tete-spec","l'en-tête de spec"],["plan-conception","le plan de conception"],["gate-g2","la fiche de G2"]]]},
+
+    {g:"g3",phase:"Développer, livrer",nom:"Ready to Release",q:"Ce code peut-il partir ?",
+     intro:"Le pipeline de la MR tourne : le code et sa MR sont jugés. La machine évalue ; les approbateurs nommés décident.",
+     statut:["ok","Évaluée","G3 est évaluée sur le poste (/gate g3) et en CI (job gate-check)."],
+     criteres:"deterministic-checks · security-findings · matches-spec · review-record · criticality-approval · flag-activation-plan",
+     qui:{menent:["dev","tl"],decident:["tl","qa","appr"],note:"Les approbateurs nommés. Dérogation et attestation PCI ou CAB : le Decision Guarantor.",machine:"/gate g3 sur le poste, puis le job gate-check en CI. /deliver ne pousse pas sur un avis rouge ou NO-GO."},
+     moment:["DEV","Le développeur a implémenté MED-42 avec /implement. /gate g3 était vert : /deliver a poussé la branche, ouvert la MR et lu la CI.",
+       {key:"MR !21",titre:"MED-42 · Prolonger un emprunt",type:"Code",rows:[["Pipeline","Vert, rapport de tests publié."],["Analyses","SonarQube et Checkmarx : aucune alerte bloquante."],["Plan d'activation","Flag prolongation-en-ligne, dans la description de la MR."],["Spec","« Exclus : nouveautés réservées. »"],["Diff","La prolongation est autorisée pour tout document emprunté.",1]]},
+       "Comparez le diff à la spec."],
+     avis:["Le job <code>gate-check</code> évalue la MR ; son résumé dit ce qui attend qui.","gate-check sur la MR !21",
+       [["pass","deterministic-checks","pipeline vert qui publie son rapport de tests"],["pass","security-findings","zéro alerte bloquante, aucune analyse attendue manquante"],["pass","flag-activation-plan","section « Plan d'activation » de la MR"],["non-évalué","matches-spec","juge désactivé : le relecteur vérifie que le code suit la spec"],["en-attente","review-record","les approbations exigées par la criticité du produit"]],
+       ["Tout ce qui est évalué passe, et pourtant","matches-spec n'est pas évalué : votre relecture le couvre."]],
+     decide:["QA","Vous êtes approbateur nommé de la MR. Que faites-vous ?",[
+       ["ok","Approuver","tout ce qui est évalué passe","warn","Aucun verdict de la machine ne remplace une approbation",["Le diff autorise la prolongation des nouveautés réservées, que la spec exclut.","C'est ce que votre relecture doit attraper : la machine ne l'évalue pas."]],
+       ["nogo","NO-GO g3:matches-spec","en commentaire","ok","La relecture couvre ce que la machine n'évalue pas",["Vous commentez : NO-GO g3:matches-spec — refuser la prolongation d'une nouveauté réservée — @<personne à engager>.","NO-GO : /implement reprend. Après le nouveau push, réapprouvez : une approbation antérieure au dernier commit ne compte plus. Le développeur fusionne lui-même ; Claude ne fusionne jamais."]]]],
+     retenir:[["Votre approbation compte si vous êtes <b>nommé approbateur</b> ; celle de l'auteur de la MR ou d'un agent ne compte jamais.","<b>matches-spec</b> n'est pas évalué : la relecture le couvre.","Après un nouveau push, <b>réapprouvez</b>.","Seul le <b>Decision Guarantor</b> déroge à un critère bloquant, avec un motif et une date de fin."],
+       [["p10","P10 · Livrer et passer G3"],["p11","P11 · Relire et approuver"],["p12","P12 · Décider une gate"],["gate-g3","la fiche de G3"]]]},
+
+    {g:"g4",phase:"Mettre en production",nom:"Released and Observable",q:"La mise en production est-elle tracée, observée, prise en charge ?",
+     intro:"Un déploiement ou une bascule de flag : la mise en production est jugée.",
+     statut:["","À venir",A_VENIR],
+     criteres:"release-traced · observability-live · kpis-instrumented · post-release-validation · ai-usage-attributed · operational-ownership",
+     qui:{menent:["dev","ops"],decident:["ops"],note:"L'exploitation atteste la responsabilité opérationnelle : runbook, retour arrière.",machine:"L'étape gate-check g4 du pipeline de déploiement : traces, sondes, indicateurs."},
+     moment:["OPS","La MR est fusionnée. L'exploitation déploie et ouvre le flag, comme le décrit le plan d'activation.",
+       {key:"Déploiement",titre:"MED-42 · flag prolongation-en-ligne ouvert",type:"Production",rows:[["Version","Liée au ticket et à la MR."],["Traces et sondes","En ligne."],["Indicateur promis à G1","Instrumenté."],["Après la mise en production","Le taux d'erreur des prolongations monte depuis l'ouverture du flag.",1],["Plan d'activation","Le flag, et comment il s'ouvre."]]},
+       "Une ligne vous inquiète-t-elle ?"],
+     avis:["L'étape <code>gate-check g4</code> du pipeline de déploiement évalue la mise en production.","gate-check g4",
+       [["pass","release-traced","version liée au ticket et à la MR"],["pass","observability-live","traces et sondes en ligne"],["pass","kpis-instrumented","l'indicateur promis à G1"],["fail","post-release-validation","les erreurs montent après l'ouverture du flag"],["en-attente","operational-ownership","runbook et retour arrière, à attester"]],
+       ["Le plan d'activation sert maintenant","NO-GO : retour arrière selon le plan d'activation."]],
+     decide:["OPS","Vous êtes l'exploitation : vous attestez la mise en production. Que décidez-vous ?",[
+       ["go","GO","attester malgré les erreurs","warn","Un critère en échec reste en échec",["post-release-validation échoue : attester, c'est prendre en charge une mise en production qui ne tient pas.","La fiche de G4 prévoit le cas : NO-GO, retour arrière selon le plan d'activation."]],
+       ["back","NO-GO","retour arrière selon le plan","ok","Retour arrière, avec le critère nommé",["Le retour arrière suit le plan d'activation. Le NO-GO renvoie à la phase d'avant, avec le critère nommé : la correction repasse G3, puis G4."]]]],
+     retenir:[["G4 juge <b>la mise en production</b> : tracée, observée, indicateurs instrumentés, prise en charge.","<b>L'exploitation atteste</b> la responsabilité opérationnelle : runbook, retour arrière.","NO-GO : <b>retour arrière selon le plan d'activation</b>, écrit dans la MR à G3."],
+       [["plan-activation","le gabarit du plan d'activation"],["gate-g4","la fiche de G4"]]]},
+
+    {g:"g5",phase:"Mesurer (90 jours)",nom:"Opportunity or Retire",q:"Les résultats tiennent-ils les promesses de G1 ?",
+     intro:"La fenêtre d'analyse se ferme (90 jours par défaut) ou un incident revient : le dossier de preuves est jugé.",
+     statut:["","À venir",A_VENIR],
+     criteres:"outcomes-vs-claims · cost-known · explicit-verdict · opportunity-meets-g1 · process-findings-routed",
+     qui:{menent:["pm","ops"],decident:["pm","po"],note:"Le PO ou le PM : Continue, Ready to spec (nouveau besoin) ou Retire.",machine:"Le central évalue le dossier de preuves : résultats contre les promesses de G1, coût, incidents."},
+     moment:["PM","La fenêtre d'analyse de 90 jours se ferme.",
+       {key:"Dossier de preuves",titre:"MED-42 · 90 jours après",type:"Preuves",rows:[["Promesse de G1","30 % des prolongations faites en ligne d'ici fin mars."],["Mesuré","24 % fin mars, en hausse chaque mois.",1],["Coût","2 jours de maintenance sur la période."],["Incidents","Un, à G4, traité par retour arrière."]]},
+       "La cible n'est pas atteinte. Quel verdict ?"],
+     avis:["Le central évalue le dossier, critère par critère.","Évaluation de G5",
+       [["pass","outcomes-vs-claims","l'écart est mesuré : 24 % pour 30 % promis"],["pass","cost-known","2 jours"],["en-attente","explicit-verdict","à donner par le PO ou le PM"]],
+       ["Un verdict explicite","G5 attend une décision : Continue, Ready to spec ou Retire."]],
+     decide:["PM","Vous décidez G5 (le PO ou le PM). Quel verdict ?",[
+       ["cont","Continue","on garde, on suit","ok","Défendable",["La cible n'est pas atteinte, mais la mesure progresse chaque mois. Le verdict est explicite et consigné par la transition du ticket."]],
+       ["spec","Ready to spec","un nouveau besoin","ok","Défendable aussi",["Si vous avez une idée pour combler l'écart, elle devient un nouveau besoin : retour à G1."]],
+       ["ret","Retire","vers G6","warn","Le dossier ne le montre pas",["Retire mène à G6. Les preuves montrent une fonctionnalité qui progresse, pas une fonctionnalité à retirer."]]]],
+     retenir:[["G5 confronte les résultats <b>aux promesses de G1</b> : l'indicateur et la cible du ticket Besoin.","Trois verdicts : <b>Continue</b>, <b>Ready to spec</b> (nouveau besoin, retour à G1) ou <b>Retire</b> (vers G6).","<b>Le PO ou le PM décide</b>, par une transition du ticket."],
+       [["gate-g5","la fiche de G5"]]]},
+
+    {g:"g6",phase:"Retirer",nom:"Retirement Scoped",q:"Le retrait est-il cadré ?",
+     intro:"Le verdict « Retire » a été rendu à G5 : le cadrage du retrait est jugé avant que l'on retire.",
+     statut:["","À venir",A_VENIR],
+     criteres:"evidence-based · dependencies-mapped · users-identified · knowledge-captured · decision-recorded",
+     qui:{menent:["pm","tl"],decident:["pm","po"],note:"Le PO ou le PM.",machine:"Le central évalue le cadrage avec la carte d'impact : capacités, dépendances, flux."},
+     moment:["PM","Le verdict « Retire » a été rendu sur la prolongation en ligne. Le PM a recensé les utilisateurs touchés ; les dépendances et les flux, que regarde le Tech Lead, ne sont pas encore recensés.",
+       {key:"Carte d'impact",titre:"Prolongation en ligne · retrait",type:"Cadrage",rows:[["Fondé sur","Le verdict de G5 et son dossier de preuves."],["Utilisateurs touchés","2 800 usagers par mois."],["Dépendances et flux","Non recensés.",1],["Connaissance","Spec, décisions, questions tranchées : à verser au Nexus."]]},
+       "Peut-on retirer maintenant ?"],
+     avis:["Le central évalue le cadrage du retrait, avec la carte d'impact.","Évaluation de G6",
+       [["pass","evidence-based","le verdict de G5 et son dossier"],["fail","dependencies-mapped","dépendances et flux non recensés"],["pass","users-identified","2 800 usagers"],["en-attente","knowledge-captured","connaissance à verser au Nexus"],["en-attente","decision-recorded","décision à consigner"]],
+       ["Ensuite","Utilisateurs prévenus, connaissance versée au Nexus, décision consignée."]],
+     decide:["PM","Vous décidez G6 (le PO ou le PM). Que faites-vous ?",[
+       ["now","GO","retirer maintenant","warn","Les dépendances ne sont pas cartographiées",["Retirer sans savoir ce qui dépend de la fonctionnalité, c'est découvrir les dépendances en les cassant."]],
+       ["cadrer","NO-GO","dependencies-mapped d'abord","ok","Un retrait cadré d'abord",["Le Tech Lead recense les dépendances et les flux. Ensuite : utilisateurs prévenus, connaissance versée au Nexus, décision consignée."]]]],
+     retenir:[["Retirer se <b>décide</b> : le PO ou le PM, sur un cadrage.","La <b>carte d'impact</b> montre les capacités, dépendances et flux touchés.","Ensuite : <b>utilisateurs prévenus, connaissance versée au Nexus, décision consignée</b>."],
+       [["gate-g6","la fiche de G6"]]]}
+  ];
+  var typo=function(s){return String(s).replace(/ ([:;?!»])/g," $1").replace(/« /g,"« ")};
+  var PILL={"pass":["ok","pass"],"fail":["ko","fail"],"non-évalué":["hum","non évalué"],"en-attente":["hum","en attente"],"non-évaluable":["hum","non évaluable"]};
+  var gi=0,si=0,choisi=null;
+
+  function chipsRoles(ids){return '<div class="chips">'+ids.map(function(id){return '<span class="chip'+(role&&role.id===id?" me":"")+'">'+esc(NOMS[id])+'</span>'}).join("")+'</div>'}
+  function renderGates(){
+    document.querySelector("[data-gates]").innerHTML=STATIONS.map(function(st,i){
+      var m=role&&role.gates[st.g];
+      return '<button type="button" class="gate'+(i===gi?" on":i<gi?" done":"")+'" role="listitem" data-gate="'+i+'" aria-current="'+(i===gi?"step":"false")+'"><span class="pt">'+st.g.toUpperCase()+'</span><span class="lb">'+esc(st.nom)+'</span>'+(m?'<span class="mine">Vous : '+esc(m)+'</span>':'')+'</button>'}).join("");
+  }
+  // Le détail replié : le texte du guide reste dans la page, plié sous « Détails »
+  function plus(html){return html?'<details class="plus"><summary>Détails</summary>'+html+'</details>':''}
+  function renderStation(){
+    var st=STATIONS[gi],q=st.qui,box=document.querySelector("[data-station]");
+    var mon=role?(role.gates[st.g]?"Vous, à cette gate : "+role.gates[st.g]+".":"Votre rôle n'a pas de geste à cette gate dans le guide : vous en voyez le résultat."):"";
+    var doc=st.moment[2];
+    // Étape 1 : la ligne insuffisante reste visible, le reste du document est replié
+    var faibles=doc.rows.filter(function(r){return r[2]}),autres=doc.rows.filter(function(r){return !r[2]});
+    var dl=function(rows,cls){return '<dl'+(cls?' class="'+cls+'"':'')+'>'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd'+(r[2]?' class="weak"':'')+'>'+esc(r[1])+'</dd>'}).join("")+'</dl>'};
+    // Étape 3 : le retour garde sa première phrase, le reste est replié
+    var retour=function(c){var p=premiere(c[5].join(" "));return '<p>'+esc(p[0])+'</p>'+plus(p[1]?'<p>'+esc(p[1])+'</p>':'')};
+    var steps=[
+      '<h4>1. Le moment</h4><div class="who"><span class="av">'+st.moment[0]+'</span><span>'+typo(st.moment[1])+'</span></div>'+
+        '<div class="ticket"><div class="th"><span class="key">'+esc(doc.key)+'</span><span class="tt">'+esc(doc.titre)+'</span><span class="type">'+esc(doc.type)+'</span></div>'+
+        dl(faibles)+'<div class="tplus">'+plus(dl(autres))+'</div></div><p>'+esc(st.moment[3])+'</p>',
+      '<h4>2. Ce que la machine propose</h4>'+
+        '<div class="verdict"><div class="vh"><b>'+esc(st.avis[1])+'</b> · exemple simplifié</div>'+
+        st.avis[2].map(function(c){var p=PILL[c[0]];return '<div class="crit"><span class="pill '+p[0]+'">'+esc(p[1])+'</span><span>'+
+          (c[0]==="pass"?'<details class="plus"><summary><code>'+esc(c[1])+'</code></summary><small>'+esc(c[2])+'</small></details>':'<code>'+esc(c[1])+'</code><small>'+esc(c[2])+'</small>')+'</span></div>'}).join("")+'</div>'+
+        '<div class="note"><span class="cap">'+esc(st.avis[3][0])+'</span>'+plus('<div class="who"><span class="av m">IA</span><span>'+typo(st.avis[0])+'</span></div><p>'+esc(st.avis[3][1])+'</p>')+'</div>',
+      '<h4>3. À vous de décider</h4><div class="who"><span class="av">'+st.decide[0]+'</span><span>'+esc(premiere(st.decide[1])[0])+'</span></div>'+
+        '<div class="choices" role="group" aria-label="Votre décision">'+st.decide[2].map(function(c){return '<button class="choice" type="button" data-choice="'+c[0]+'" aria-pressed="'+(choisi===c[0])+'">'+esc(c[1])+'<small>'+esc(c[2])+'</small></button>'}).join("")+'</div>'+
+        st.decide[2].map(function(c){return '<div class="fb '+c[3]+(choisi===c[0]?" on":"")+'" aria-live="polite"><span class="cap">'+esc(c[4])+'</span>'+retour(c)+'</div>'}).join(""),
+      '<h4>4. Ce qu\'il faut retenir de '+st.g.toUpperCase()+'</h4><p class="retenu">'+typo(st.retenir[0][0])+'</p>'+
+        plus((st.retenir[0].length>1?'<ul class="keep">'+st.retenir[0].slice(1).map(function(k){return '<li>'+typo(k)+'</li>'}).join("")+'</ul>':'')+
+          '<div class="note"><span class="cap">Où en est '+st.g.toUpperCase()+' aujourd\'hui</span>'+esc(st.statut[2])+'</div>')+
+        '<div class="note"><span class="cap">Les critères de la fiche</span><code class="crits">'+esc(st.criteres)+'</code></div>'+
+        '<p class="liens">Dans le guide : '+st.retenir[1].map(function(l){return '<a href="'+GUIDE+'#'+l[0]+'">'+esc(l[1])+'</a>'}).join(" · ")+'</p>'
+    ];
+    var dernier=si===steps.length-1, suivante=STATIONS[gi+1];
+    box.innerHTML='<article class="station" aria-labelledby="st-title">'+
+      '<div class="st-head"><span class="g">'+st.g.toUpperCase()+'</span><div><span class="ph">Fin de la phase « '+esc(st.phase)+' »</span><h3 id="st-title">'+esc(st.nom)+' : '+esc(st.q.charAt(0).toLowerCase()+st.q.slice(1))+'</h3><p>'+esc(st.intro)+'</p><span class="statut '+st.statut[0]+'">'+esc(st.statut[1])+'</span></div></div>'+
+      '<div class="qui"><div><span class="cap">Mènent</span>'+chipsRoles(q.menent)+'</div>'+
+        '<div><span class="cap">Décident</span>'+chipsRoles(q.decident)+'</div>'+
+        '<div class="qplus">'+plus('<p><span class="cap">La machine</span>'+esc(q.machine)+'</p><p>'+esc(q.note)+'</p>')+'</div>'+
+        (mon?'<div class="moi">'+esc(mon)+'</div>':'')+'</div>'+
+      '<div class="progress" aria-hidden="true">'+steps.map(function(_,k){return '<span'+(k<=si?' class="on"':'')+'></span>'}).join("")+'</div>'+
+      '<div class="step on">'+steps[si]+'</div>'+
+      '<div class="snav"><button class="btn ghost" type="button" data-nav="-1"'+(si===0&&gi===0?" disabled":"")+'>'+(si===0&&gi>0?"← "+STATIONS[gi-1].g.toUpperCase():"Précédent")+'</button>'+
+        (dernier?(suivante?'<button class="btn" type="button" data-nav="1">Passer à '+suivante.g.toUpperCase()+' →</button>':'<button class="btn" type="button" data-go="installer">Fin du voyage : s\'installer →</button>'):
+        '<button class="btn" type="button" data-nav="1"'+(si===2&&!choisi?" disabled":"")+'>'+(si===2&&!choisi?"Choisissez d'abord":"Suivant")+'</button>')+'</div>'+
+      '</article>';
+  }
+  function goStation(i,s){gi=i;si=s||0;choisi=null;renderGates();renderStation()}
+  document.addEventListener("click",function(e){
+    var g=e.target.closest("[data-gate]");if(g){goStation(Number(g.dataset.gate));return}
+    var box=e.target.closest("[data-station]");if(!box)return;
+    var n=e.target.closest("[data-nav]");
+    if(n){var d=Number(n.dataset.nav);
+      if(d>0&&si===3){if(gi<STATIONS.length-1)goStation(gi+1)}
+      else if(d<0&&si===0){if(gi>0)goStation(gi-1,3)}
+      else{si+=d;renderStation()}
+      box.scrollIntoView({block:"nearest"});return}
+    var c=e.target.closest(".choice");if(c){choisi=c.dataset.choice;renderStation()}
+  });
+
+  // Démarrage : le rôle de l'adresse, sinon celui mémorisé ; l'onglet de l'adresse
+  var start=null;
+  try{start=new URLSearchParams(location.search).get("role")||localStorage.getItem("cn-decouvrir-role")}catch(e){}
+  var demande=location.hash.slice(1);
+  suggere=ROLES.some(function(r){return r.id===start})?start:null;
+  renderChoix();
+  // Retour, avance et rechargement restaurent l'écran sans repasser par le choix ; une arrivée neuve l'affiche toujours
+  function lu(){
+    var s=history.state;if(s&&typeof s==="object"&&"role" in s)return s;
+    var q=null;try{q=new URLSearchParams(location.search).get("role")}catch(x){}
+    return {role:ROLES.some(function(r){return r.id===q})?q:null,onglet:location.hash.slice(1)};
+  }
+  var ini=history.state&&history.state.role&&ROLES.some(function(r){return r.id===history.state.role})?history.state:{role:null,onglet:"essentiel"};
+  aller(ini,{pousser:false});
+  window.addEventListener("popstate",function(){var e=lu();aller(e,{pousser:false})});
+})();
+</script>
+</body>
+</html>

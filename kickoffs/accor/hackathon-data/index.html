@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hackathon CourtLoop Data · Accor</title>
+  <script type="module" crossorigin src="../assets/hackathonData-CyhFZCL8.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../assets/hackathonData-B2WUOljQ.css">
+  <link rel="stylesheet" crossorigin href="../assets/accor-gDHEbupf.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-11a6 6 0 1 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-trap" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.5-1.6L7 15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M4 11h4M16 11h4M4 17h4M16 17h4M9 4l1.5 2M15 4l-1.5 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Accor · Hackathon Data · Context Nexus · CourtLoop Data · 9 h – 17 h 30</p>
+    <h1>Le hackathon <span>CourtLoop Data</span></h1>
+    <p class="lead">Trois équipes Data, trois Data Products, une pile locale, quatre gates.</p>
+  </div>
+</header>
+<nav class="pnav" aria-label="Le hackathon Data"><div class="wrap" role="tablist">
+  <button type="button" role="tab" id="t-objectif" aria-controls="o-objectif" aria-selected="false" tabindex="-1">L'objectif</button><button type="button" role="tab" id="t-journee" aria-controls="o-journee" aria-selected="false" tabindex="-1">La journée</button><button type="button" role="tab" id="t-installer" aria-controls="o-installer" aria-selected="false" tabindex="-1">S'installer</button><button type="button" role="tab" id="t-regles" aria-controls="o-regles" aria-selected="false" tabindex="-1">Les règles du jeu</button><button type="button" role="tab" id="t-projet" aria-controls="o-projet" aria-selected="false" tabindex="-1">Le projet</button><button type="button" role="tab" id="t-lots" aria-controls="o-lots" aria-selected="false" tabindex="-1">Les lots</button><button type="button" role="tab" id="t-role" aria-controls="o-role" aria-selected="false" tabindex="-1">Mon rôle</button>
+</div></nav>
+
+<main id="p3">
+<!-- ===================================================================== L'objectif -->
+<div class="onglet" role="tabpanel" id="o-objectif" aria-labelledby="t-objectif" hidden>
+<div class="hero3">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Hackathon Data · trois équipes complètes · 9 h – 17 h 30</span>
+      <h1>Un Data Product de bout en bout, <span>du besoin à la production simulée</span></h1>
+      <p class="lead3">Chaque équipe (Product Owner, Data Analyst, Data Engineer, Data Manager) construit un Data Product sur une pile de données 100 % locale, décrite par Terraform : fichiers bruts, ingestion Airflow et Pandas, pseudonymisation, modèles dbt en deux versions simultanées, tableau de bord Metabase. Le Context Nexus fournit à l'agent de code le contexte explicite (règles héritées, contrats, besoin) ; les humains décident à chaque gate.</p>
+      <div class="stats3">
+        <div><b>3</b><span>Data Products, une équipe chacun</span></div>
+        <div><b>29</b><span>tickets au Jira CLD</span></div>
+        <div><b>v1 + v2</b><span>servies ensemble, sans casser la v1</span></div>
+        <div><b>0</b><span>ressource restante le soir</span></div>
+      </div>
+    </div>
+    <svg class="versions" viewBox="0 0 520 380" role="img" aria-label="La chaîne des trois Data Products : DP1 Membres produit la table des membres en v1, pour le tableau de bord historique, et en v2, que consomment DP2 Réservations et DP3 Qualité.">
+      <rect class="bx3" x="10" y="20" width="200" height="340" rx="18" style="stroke:var(--rasp)"/>
+      <text class="t" x="34" y="66">DP1</text>
+      <text class="s" x="34" y="92">Membres et fidélité</text>
+      <g class="s"><text x="34" y="140">fichiers bruts</text><text x="34" y="170">pseudonymisation</text><text x="34" y="200">avant cor</text></g>
+      <rect x="30" y="230" width="160" height="40" rx="10" fill="var(--g1)"/><text x="46" y="256" fill="#fff" font-weight="900">members v1</text>
+      <rect x="30" y="290" width="160" height="40" rx="10" fill="var(--g3)"/><text x="46" y="316" fill="#fff" font-weight="900">members v2</text>
+      <g stroke="var(--ink-3)" stroke-width="3" fill="none">
+        <path d="M192 250 C 240 250 250 310 296 310"/>
+        <path d="M192 310 C 250 310 250 70 296 70"/>
+        <path d="M192 310 C 250 310 250 190 296 190"/>
+        <path d="M288 62l10 8-10 8M288 182l10 8-10 8M288 302l10 8-10 8"/>
+      </g>
+      <rect class="bx3" x="310" y="20" width="200" height="100" rx="18"/>
+      <text class="t" x="330" y="62">DP2</text><text class="s" x="330" y="90">Réservations, revenus</text>
+      <rect class="bx3" x="310" y="140" width="200" height="100" rx="18"/>
+      <text class="t" x="330" y="182">DP3</text><text class="s" x="330" y="210">Qualité des courts</text>
+      <rect class="bx3" x="310" y="260" width="200" height="100" rx="18" style="stroke-dasharray:6 6"/>
+      <text class="s" x="330" y="302">Tableau de bord</text><text class="s" x="330" y="328">historique (v1)</text>
+    </svg>
+  </div>
+</div>
+
+<section id="objectifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ce soir, chaque équipe aura</span>
+      <h2>Les objectifs de la journée</h2>
+      <p>Avant le jour J, lisez la <a href="../../../parcours/programme.html#etapes">documentation du Context Nexus</a>, à l'étape « Se projeter » du programme, et préparez votre poste (onglet <a href="#p1-avant">S'installer</a>).</p>
+    </div>
+    <div class="stack">
+      <div class="tech"><div class="k"><i style="background:var(--rasp)">1</i>Livré son Data Product</div><p>Des fichiers bruts du bucket <code>landing</code> jusqu'à la table partagée du schéma <code>datamart</code> et son tableau de bord Metabase, par des MR fusionnées. Les tickets de votre équipe sont dans l'onglet <a href="#lots">Les lots</a>.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g3)">2</i>Servi une v1 et une v2 en même temps</div><p>Une rupture majeure de contrat pour les nouveaux consommateurs, sans casser le client historique : les deux versions coexistent, leurs contrats dbt sont imposés à chaque run.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g1)">3</i>Protégé les données personnelles</div><p>Aucune donnée personnelle en clair après la couche <code>raw</code>, aucun secret dans le code ; le Data Manager le certifie.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g2)">4</i>Passé ses gates à temps</div><p>G1 à G4 : à chaque gate, la machine donne son avis et une personne décide, en 10 minutes au plus. L'équipe en retard reçoit un kit de secours, noté en rétrospective.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--blue)">5</i>Spécifié avant de générer</div><p>L'agent propose, l'humain valide : pas de code tant que le besoin et les contrats ne sont pas validés en G2. Le soir, quatre indicateurs mesurent si la méthode a tenu.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g4)">6</i>Rendu son poste propre</div><p><code>terraform destroy</code> en fin de journée : plus aucun conteneur, volume ni réseau <code>cld-</code> sur les postes.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== La journée -->
+<div class="onglet" role="tabpanel" id="o-journee" aria-labelledby="t-journee" hidden>
+<section id="deroule">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">9 h – 17 h 30 · six phases chronométrées</span>
+      <h2>Le déroulé de la journée</h2>
+      <p>Les trois équipes avancent ensemble, phase après phase. Chaque phase se termine par une gate ; l'équipe qui ne l'a pas passée reçoit le kit de secours de la phase et repart au même point que les autres.</p>
+    </div>
+    <ol class="role-tl deroule" id="derouleList"></ol>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== S'installer -->
+<div class="onglet" role="tabpanel" id="o-installer" aria-labelledby="t-installer" hidden>
+<section class="p1" id="p1-env">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">L'environnement de l'événement, et une pile de données sur votre poste</p>
+      <h2>Ce qui tourne pendant la journée</h2>
+      <p>Le central Context Nexus, le GitLab et le Jira de l'événement sont en ligne : le Jira porte le projet <code>CLD</code>, le GitLab les trois dépôts de données du groupe <code>courtloop</code>. Sur votre poste, Claude Code s'ouvre dans le dépôt de votre équipe, et la pile de données (S3 local, PostgreSQL, Airflow, Metabase) tourne dans Docker, lancée par Terraform.</p>
+    </div>
+    <div class="p1-scroll">
+      <svg class="p1-map" viewBox="0 0 1200 520" role="img" aria-label="En ligne, pour l'événement : le central Context Nexus, le GitLab et le Jira CLD. Sur le poste : Claude Code dans le dépôt de l'équipe, relié à l'instantané .nexus/ et au central, et la pile de données locale lancée par Terraform dans Docker.">
+        <defs><marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker></defs>
+        <rect x="20" y="40" width="210" height="190" rx="16" class="p1-out"/>
+        <text class="p1-h" x="40" y="78">Navigateur</text><text class="p1-s" x="40" y="104">du participant</text>
+        <text class="p1-s" x="40" y="150">webapp, GitLab,</text><text class="p1-s" x="40" y="174">Airflow, Metabase</text>
+        <rect x="20" y="290" width="210" height="190" rx="16" class="p1-out"/>
+        <text class="p1-h" x="40" y="328">Compte Claude</text><text class="p1-s" x="40" y="354">claude.ai</text>
+        <text class="p1-s" x="40" y="400">connexion de</text><text class="p1-s" x="40" y="424">Claude Code (/login)</text>
+        <rect x="290" y="20" width="890" height="250" rx="20" class="p1-cs"/>
+        <text class="p1-lbl" x="314" y="52">EN LIGNE · l'environnement de l'événement</text>
+        <g>
+          <rect x="314" y="72" width="270" height="180" rx="14" class="p1-box" style="stroke:var(--rasp)"/>
+          <text class="p1-h" x="334" y="108">Context Nexus</text><text class="p1-port" x="334" y="134">le central</text>
+          <text class="p1-s" x="334" y="172">webapp, MCP nexus</text><text class="p1-s" x="334" y="198">questions ouvertes</text><text class="p1-s" x="334" y="224">relais du Jira</text>
+        </g>
+        <g>
+          <rect x="604" y="72" width="270" height="180" rx="14" class="p1-box" style="stroke:var(--plum)"/>
+          <text class="p1-h" x="624" y="108">GitLab</text><text class="p1-port" x="624" y="134">groupe courtloop</text>
+          <text class="p1-s" x="624" y="172">3 dépôts de données</text><text class="p1-s" x="624" y="198">MR, CI, gate-check</text><text class="p1-s" x="624" y="224">vitrines des équipes</text>
+        </g>
+        <g>
+          <rect x="894" y="72" width="266" height="180" rx="14" class="p1-box" style="stroke:var(--red)"/>
+          <text class="p1-h" x="914" y="108">Jira</text><text class="p1-port" x="914" y="134">de l'événement · CLD</text>
+          <text class="p1-s" x="914" y="172">29 tickets</text><text class="p1-s" x="914" y="198">lus et commentés</text><text class="p1-s" x="914" y="224">par le central</text>
+        </g>
+        <rect x="290" y="290" width="890" height="210" rx="20" class="p1-cs"/>
+        <text class="p1-lbl" x="314" y="322">SUR VOTRE POSTE · le dépôt de votre équipe</text>
+        <g>
+          <rect x="314" y="340" width="430" height="140" rx="14" class="p1-box" style="stroke:var(--blue)"/>
+          <text class="p1-h" x="334" y="376">Claude Code</text>
+          <text class="p1-s" x="334" y="410">MCP nexus-local : instantané .nexus/</text><text class="p1-s" x="334" y="436">MCP nexus : le central, et Jira par lui</text><text class="p1-s" x="334" y="462">Spec Kit et commandes du Nexus</text>
+        </g>
+        <g>
+          <rect x="764" y="340" width="396" height="140" rx="14" class="p1-box" style="stroke:var(--green)"/>
+          <text class="p1-h" x="784" y="376">Pile de données</text><text class="p1-port" x="784" y="402">terraform apply · Docker</text>
+          <text class="p1-s" x="784" y="436">S3 :9000, PostgreSQL :5432</text><text class="p1-s" x="784" y="462">Airflow :8080, Metabase :3000</text>
+        </g>
+        <path class="p1-arr" d="M232 130h56" marker-end="url(#p1a)"/>
+        <path class="p1-arr" d="M232 400h80" marker-end="url(#p1a)"/>
+        <path class="p1-arr p1-d" d="M450 338V256" marker-end="url(#p1a)"/>
+        <path class="p1-arr p1-d" d="M700 338V256" marker-end="url(#p1a)"/>
+      </svg>
+    </div>
+
+    <p class="p1-critere"><b>Le critère, quel que soit votre rôle :</b> vous voulez utiliser les commandes du Nexus dans Claude Code (<code>/ticket</code>, <code>/need</code>, <code>/speckit-specify</code>, <code>/implement</code>…) ? Lancez la commande d'installation : elle clone le dépôt de votre équipe, où vivent ces commandes. La pile de données, elle, tourne au moins sur le poste du Data Engineer ; chacun peut la lancer sur le sien.</p>
+    <div class="p1-who">
+      <div class="p1-card"><h3>Avec Claude Code</h3><p>Data Engineer, Data Analyst, Data Manager ; recommandé au Product Owner</p><ul><li>La commande d'installation : <code>nexus-local</code>, Claude Code branché au central, le dépôt de l'équipe cloné. Elle reçoit du central votre accès GitLab : rien à faire dans GitLab</li><li>Les commandes : <code>/ticket</code>, <code>/need</code>, <code>/gate</code>, <code>/speckit-*</code>, <code>/implement</code>, <code>/deliver</code></li><li>La pile de données : Docker et Terraform (obligatoires pour le Data Engineer)</li><li>GitLab dans le navigateur pour approuver une MR ; la webapp du central</li></ul></div>
+      <div class="p1-card"><h3>Navigateur seul</h3><p>Le Product Owner qui ne travaille pas dans Claude Code</p><ul><li>Pas de commande d'installation, donc pas de commandes dans Claude Code : leur équivalent est la webapp (<i>Pilotage › Tickets en cours</i>, <i>Explorer</i>, questions ouvertes)</li><li>GitLab dans le navigateur pour approuver une MR de spec ; Metabase et Airflow sur le poste du Data Engineer de l'équipe</li><li>Jira, si vous recevez un compte : le PO décide G1 et G4</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="p1 alt" id="p1-avant">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Avant l'événement</p>
+      <h2>Les prérequis à préparer</h2>
+      <p>À faire chez vous, avant le jour J. La pile de données démarre en moins d'une minute <b>si ses images sont déjà téléchargées</b> : sur le réseau de l'événement, le premier téléchargement peut prendre l'essentiel de la première phase.</p>
+    </div>
+    <div class="p1-avant">
+      <div class="p1-card">
+        <h3>Claude Code</h3><p class="p1-pour">Parcours « Avec Claude Code »</p>
+        <ul>
+          <li>Déjà connecté à un autre compte ? <code>/logout</code>, puis <code>/login</code> avec le compte de l'événement.</li>
+          <li><b>À retirer impérativement</b> si elles existent chez vous (profil de shell, <code>settings.json</code>, registre Windows) : elles prennent le pas sur la licence de l'événement.
+            <ul class="p1-vars"><li><code>ANTHROPIC_API_KEY</code></li><li><code>ANTHROPIC_AUTH_TOKEN</code></li><li><code>ANTHROPIC_BASE_URL</code></li><li><code>CLAUDE_CODE_USE_BEDROCK</code></li><li><code>CLAUDE_CODE_USE_VERTEX</code></li></ul>
+          </li>
+          <li><code>git</code>, <code>uv</code> et Python 3.12.</li>
+        </ul>
+      </div>
+      <div class="p1-card">
+        <h3>La pile de données</h3><p class="p1-pour">Data Engineer, et qui veut la lancer</p>
+        <ul>
+          <li>Docker (Docker Desktop, ou un équivalent), démarré, avec 6 Go de mémoire au moins.</li>
+          <li>Terraform 1.6 ou plus (<code>terraform version</code>).</li>
+          <li>Les images, téléchargées à l'avance :
+<pre class="p1-code">docker pull minio/minio:RELEASE.2025-04-22T22-12-26Z
+docker pull minio/mc:RELEASE.2025-04-16T18-13-26Z
+docker pull postgres:16.6
+docker pull apache/airflow:2.10.5-python3.12
+docker pull metabase/metabase:v0.52.8</pre></li>
+          <li>Les ports 9000, 5432, 8080 et 3000 libres (un PostgreSQL local occupe souvent le 5432).</li>
+        </ul>
+      </div>
+      <div class="p1-card">
+        <h3>Réseau : Zscaler</h3><p class="p1-pour">Tous ceux qui utilisent Claude Code</p>
+        <ul>
+          <li>Si l'API Claude ne répond pas, désactivez puis réactivez Zscaler selon votre contexte réseau.</li>
+          <li>Au premier démarrage, Airflow installe Pandas, boto3 et dbt depuis l'index Python : il lui faut le réseau.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p1" id="p1-install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Le jour J · avant 9 h, puis la première phase</p>
+      <h2>Installer l'environnement</h2>
+      <p>L'équipe organisatrice vous transmet les liens. Quatre étapes : Context Nexus, Jira, Claude, puis la pile de données ; le parcours « Navigateur seul » s'arrête après Jira. Choisissez votre parcours : la page ne montre que vos étapes.</p>
+    </div>
+    <div class="p1-choix" role="group" aria-label="Votre parcours d'installation">
+      <button type="button" data-parcours="t" aria-pressed="true">Avec Claude Code <small>Data Engineer, Data Analyst, Data Manager, PO</small></button>
+      <button type="button" data-parcours="nt" aria-pressed="false">Navigateur seul <small>Product Owner</small></button>
+    </div>
+    <div class="p1-jour" id="p1Jour">
+      <h3 class="p1-etape"><span>1</span>Context Nexus</h3>
+      <ol class="p1-steps">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Accepter l'invitation.</b> Ouvrez le lien remis par l'animateur, choisissez votre identifiant et votre mot de passe (12 caractères au moins). Votre équipe et votre rôle sont déjà fixés par le lien. La page <i>Votre accès GitLab</i> s'affiche.</p>
+          <p class="p1-note">Le lien est à usage unique : une fois utilisé, il répond « déjà utilisé » (410). Votre compte existe : connectez-vous à la webapp avec votre identifiant.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Copier vos accès GitLab, tout de suite</b>, dans votre gestionnaire de mots de passe : la page ne les affiche qu'une fois. Le mot de passe sert à GitLab dans le navigateur (approuver une MR), le jeton <code>glpat-…</code> seulement si l'installeur échoue.</p>
+        </div></li>
+        <li class="p1-step" data-pour="nt"><span class="p1-n"></span><div class="p1-body">
+          <p><b>La page <i>Votre accès GitLab</i>.</b> Gardez le <b>mot de passe</b> : il sert à approuver dans GitLab la MR de spec et de contrats. Cochez <i>J'ai copié mon mot de passe</i>, puis <b>Continuer vers Context Nexus</b>.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Installer votre poste.</b> Copiez la commande affichée sur la page et collez-la dans un terminal (macOS, Linux, WSL ; sous Windows, dépliez <i>Sous Windows (PowerShell)</i>) :</p>
+          <pre class="p1-code">curl -fsSL 'https://&lt;central&gt;/api/v1/poste/i/&lt;code&gt;/install.sh' | sh</pre>
+          <p>Le script installe <code>nexus-local</code>, branche Claude Code, vous fait autoriser le poste dans le navigateur, reçoit l'accès GitLab du poste, puis propose le dépôt de votre équipe : Entrée suffit.</p>
+          <p class="p1-note">La commande n'est valable que 15 minutes : trop ancienne, elle répond 404. <i>Installer mon poste</i>, dans la webapp, en donne une autre.</p>
+        </div></li>
+        <li class="p1-step" data-pour="t"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Sans l'installeur</b>, s'il échoue : clonez le dépôt de votre équipe à la main, avec votre identifiant et le jeton de la page comme mot de passe.</p>
+          <pre class="p1-code">git clone https://gitlab.34-155-130-81.sslip.io/courtloop/courtloop-dp-membres.git       # DP1
+git clone https://gitlab.34-155-130-81.sslip.io/courtloop/courtloop-dp-reservations.git  # DP2
+git clone https://gitlab.34-155-130-81.sslip.io/courtloop/courtloop-dp-qualite.git       # DP3</pre>
+        </div></li>
+      </ol>
+
+      <h3 class="p1-etape"><span>2</span>Jira</h3>
+      <ol class="p1-steps">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Ouvrir le mail de connexion à Jira</b>, s'il vous est parvenu, et choisir votre mot de passe Atlassian.</p>
+          <p class="p1-note">Selon l'événement, seuls les décideurs reçoivent un compte Jira. Sans mail, rien à faire : le central lit et commente les tickets pour vous.</p>
+        </div></li>
+      </ol>
+
+      <h3 class="p1-etape" data-pour="t"><span>3</span>Claude</h3>
+      <ol class="p1-steps" data-pour="t">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Se connecter avec le compte de l'événement.</b> Dans Claude Code, <code>/login</code> ; déjà connecté à un autre compte, <code>/logout</code> d'abord.</p>
+        </div></li>
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Brancher le central.</b> Ouvrez Claude Code dans le dépôt (<code>claude</code>), approuvez les serveurs <code>nexus-local</code> et <code>nexus</code>, puis <code>/mcp</code> › <code>nexus</code> › <b>Authenticate</b> : connectez-vous et consentez dans le navigateur.</p>
+        </div></li>
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Vérifier les tests.</b> Dans le dépôt, hors ligne :</p>
+          <pre class="p1-code">uv run --with pytest python -m pytest -q</pre>
+        </div></li>
+      </ol>
+
+      <h3 class="p1-etape" data-pour="t"><span>4</span>La pile de données</h3>
+      <ol class="p1-steps" data-pour="t">
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Poser les secrets dans l'environnement</b>, jamais dans un fichier du dépôt :</p>
+          <pre class="p1-code">export TF_VAR_postgres_password=$(openssl rand -hex 16)
+export TF_VAR_reader_password=$(openssl rand -hex 16)
+export TF_VAR_s3_password=$(openssl rand -hex 16)
+export TF_VAR_hash_salt=$(openssl rand -hex 16)</pre>
+          <p class="p1-note">Ces variables ne vivent que dans ce terminal : relancez Terraform depuis lui, ou réexportez-les.</p>
+        </div></li>
+        <li class="p1-step"><span class="p1-n"></span><div class="p1-body">
+          <p><b>Démarrer la pile</b> (ticket CLD-104) :</p>
+          <pre class="p1-code">terraform -chdir=infra init
+terraform -chdir=infra apply
+terraform -chdir=infra output urls</pre>
+          <p>Le bucket <code>landing</code> reçoit les fichiers bruts de <code>data/landing/</code> ; PostgreSQL naît avec les schémas <code>raw</code>, <code>cor</code>, <code>prs</code>, <code>datamart</code> et le rôle en lecture <code>cld_reader</code>. Le mot de passe de l'administrateur Airflow est dans <code>docker logs cld-&lt;équipe&gt;-airflow</code>.</p>
+        </div></li>
+      </ol>
+    </div>
+    <div class="p1-check">
+      <h3>Vous êtes prêt quand</h3>
+      <ul>
+        <li data-pour="t">Claude Code, ouvert dans le dépôt, montre <code>nexus-local</code> et <code>nexus</code> connectés dans <code>/mcp</code> ;</li>
+        <li data-pour="t">les tests du dépôt passent ;</li>
+        <li data-pour="t">Airflow répond sur <code>http://localhost:8080</code> et Metabase sur <code>http://localhost:3000</code> (poste du Data Engineer au moins) ;</li>
+        <li>la webapp du central s'ouvre avec votre identifiant ;</li>
+        <li>Jira s'ouvre, si vous avez reçu le mail.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p1 alt" id="p1-aide">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">En cas de problème</p>
+      <h2>Ce qui coince, et quoi faire</h2>
+      <p>Avant d'appeler l'animateur, <code>nexus-local doctor</code> fait le tour du poste sans rien modifier : variables d'authentification de Claude Code, réseau vers l'API Claude, central, <code>git</code>, <code>uv</code>, <code>.mcp.json</code>.</p>
+    </div>
+    <div class="p1-tablebox p1-scroll"><table class="p1-acc p1-aide" style="min-width:640px">
+      <thead><tr><th>Symptôme</th><th>Quoi faire</th></tr></thead>
+      <tbody>
+        <tr><td>La commande d'installation répond 404</td><td>Elle est trop ancienne : <i>Installer mon poste</i>, dans la webapp, en donne une nouvelle.</td></tr>
+        <tr><td>Le lien d'invitation répond 410</td><td>Votre compte existe : connectez-vous à la webapp. Accès GitLab perdus : une fois connecté, ouvrez <code>https://&lt;central&gt;/api/v1/auth/gitlab</code>.</td></tr>
+        <tr><td>Claude Code n'utilise pas la licence de l'événement</td><td>Une variable des prérequis est encore posée : <code>nexus-local doctor</code> dit laquelle et où. Retirez-la, nouveau terminal, <code>/logout</code> puis <code>/login</code>.</td></tr>
+        <tr><td><code>nexus</code> n'est pas connecté dans <code>/mcp</code></td><td><code>/mcp</code> › <code>nexus</code> › <b>Authenticate</b>.</td></tr>
+        <tr><td><code>terraform apply</code> demande une valeur</td><td>Une variable <code>TF_VAR_*</code> manque dans ce terminal : réexportez les quatre.</td></tr>
+        <tr><td>« port is already allocated »</td><td>Un service local occupe le port : arrêtez-le, ou déplacez la pile, par exemple <code>terraform -chdir=infra apply -var='ports={postgres=5433,airflow=8080,metabase=3000,s3=9000}'</code>.</td></tr>
+        <tr><td><code>apply</code> reste long sur une image</td><td>Elle n'était pas téléchargée : laissez finir, ou demandez le kit 0 à l'animateur.</td></tr>
+        <tr><td>Airflow ne montre pas le DAG</td><td>Lisez l'erreur d'import en haut de l'écran d'Airflow ; au premier démarrage, attendez la fin de l'installation de Pandas et dbt (<code>docker logs</code>).</td></tr>
+        <tr><td>Metabase ne voit pas les tables</td><td>Déclarez la connexion de <code>terraform -chdir=infra output metabase_connection</code> : rôle <code>cld_reader</code>, schéma <code>datamart</code> seulement.</td></tr>
+        <tr><td><code>/ticket</code> ou <code>/speckit-specify</code> inconnus</td><td>Claude Code n'est pas ouvert dans le dépôt cloné par l'installeur.</td></tr>
+        <tr><td>Il reste des ressources le soir</td><td><code>terraform -chdir=infra destroy</code>, puis <code>docker ps -a</code> et <code>docker volume ls</code> ne doivent plus rien lister de préfixé <code>cld-</code>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== Les règles du jeu -->
+<div class="onglet" role="tabpanel" id="o-regles" aria-labelledby="t-regles" hidden>
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Neuf portes, quatre gates</p>
+      <h2>Le cycle de livraison, en quatre décisions</h2>
+      <p>Le cycle de livraison compte neuf portes ; le Context Nexus les regroupe en quatre gates. À chaque gate, la machine donne un avis, critère par critère, et une personne nommée décide.</p>
+    </div>
+    <div class="p1-tablebox p1-scroll"><table class="p1-acc" style="min-width:640px">
+      <thead><tr><th>Portes du cycle</th><th>Gate du Context Nexus</th><th>Qui décide</th><th>Où</th></tr></thead>
+      <tbody>
+        <tr><td>1 Intake, 2 Definition of Ready (besoin)</td><td><b>G1</b> Ready to Spec</td><td>Product Owner</td><td>commentaire du ticket</td></tr>
+        <tr><td>2 Definition of Ready (critères), 3 Design (architecture, contrats v1 et v2)</td><td><b>G2</b> Ready to Build</td><td>Data Manager, Data Engineer</td><td>MR de spec et de contrats</td></tr>
+        <tr><td>4 Revue de code, 5 Build et tests, 6 Qualité et sécurité</td><td><b>G3</b> Ready to Release</td><td>CI de la MR, puis revue humaine</td><td>MR de code</td></tr>
+        <tr><td>7 Recette, 8 Mise en production, 9 Après déploiement</td><td><b>G4</b> Released and Observable</td><td>Product Owner, Data Manager</td><td>sur table</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="regles-heritees" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Ce qui ne se discute pas</p>
+      <h2>Les règles de la journée</h2>
+      <p>Ces règles arrivent dans le dépôt par l'instantané <code>.nexus/</code>, signé par le central : l'agent de code les lit sans qu'on les lui recopie dans chaque prompt. Ce qui est vrai au niveau de l'organisation reste vrai au niveau de la plateforme, puis de l'équipe.</p>
+    </div>
+    <div class="stack">
+      <div class="tech"><div class="k"><i style="background:var(--rasp)">1</i>Pas de code avant G2</div><p>Aucun script d'ingestion ni modèle SQL tant que G2 n'a pas validé les critères (<code>docs/intent.md</code>) et les contrats v1 et v2.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g1)">2</i>Intent et contrats ne se délèguent pas</div><p>L'agent propose des user stories, repère une incohérence, suggère un seuil ; seuls les humains valident ce qu'on construit et ce qu'on garantit aux consommateurs.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g2)">3</i>Zéro donnée personnelle après raw</div><p>E-mail, nom, prénom, téléphone : hachés (SHA-256 salé), remplacés par un identifiant technique, ou supprimés avant <code>cor</code>. Le texte libre est purgé. Aucun secret en dur.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g3)">4</i>Une rupture de contrat garde l'ancienne version</div><p>La v2 casse la v1 pour les nouveaux consommateurs ; la v1 reste servie au client historique, et son contrat dbt imposé fait échouer toute régression.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g4)">5</i>Deux regards sur le code</div><p>Une session de Claude Code distincte de celle qui a écrit le code le relit contre les contrats et les règles, puis un humain approuve la MR.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--blue)">6</i>Une exception se déclare</div><p>Étendre une règle héritée est libre ; y déroger demande une exception documentée et approuvée par le propriétaire du niveau parent. Un contournement silencieux est bloqué.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="missions" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Les quatre missions</p>
+      <h2>Quatre gates, quatre missions</h2>
+      <p>Chaque Data Product passe les quatre missions. Chacune finit par une décision humaine en 10 minutes au plus. Un NO-GO qui nomme son critère vaut mieux qu'un GO par gentillesse.</p>
+    </div>
+    <div class="missions" id="missionList"></div>
+  </div>
+</section>
+
+<section id="kits" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Personne ne reste bloqué</p>
+      <h2>Les kits de secours</h2>
+      <p>À la fin de chaque phase, l'équipe qui n'a pas passé sa gate reçoit le kit de la phase et repart au même point que les autres. Un kit utilisé n'est pas un échec : il est noté en rétrospective.</p>
+    </div>
+    <ol class="pj-ci" id="kitList"></ol>
+  </div>
+</section>
+
+<section id="indicateurs">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">À 16 h 30, en rétrospective</p>
+      <h2>Ce que la journée mesure</h2>
+      <p>Au-delà des trois Data Products, la journée éprouve le développement assisté par IA. Quatre indicateurs, lus ensemble :</p>
+    </div>
+    <div class="stack">
+      <div class="tech"><div class="k"><i style="background:var(--g3)">1</i>Vérification déterministe</div><p>La part du code généré (Pandas, DAG, SQL dbt) qui passe tests et contrôles sans correction manuelle de dernière minute.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g1)">2</i>Ratio spécifications / code</div><p>La qualité et la complétude de <code>intent.md</code> et des contrats au regard du code produit.</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g2)">3</i>Diffusion du Context Nexus</div><p>L'agent respecte-t-il seul les règles héritées (couches, pseudonymisation, v1 et v2) sans qu'on les lui répète ?</p></div>
+      <div class="tech"><div class="k"><i style="background:var(--g4)">4</i>Fluidité de la chaîne</div><p>Les gates passées à temps sans kit, et les frictions entre les rôles. Les passages se lisent dans le central, <i>Règles › Passages</i>.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== Le projet -->
+<div class="onglet" role="tabpanel" id="o-projet" aria-labelledby="t-projet" hidden>
+<section id="projet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trois dépôts, un par équipe · ce que vous clonez</span>
+      <h2>Le projet</h2>
+      <p>CourtLoop réserve des courts de tennis dans des clubs. Son programme de fidélité, CourtLoop Club, compte des membres à plusieurs niveaux ; ses clubs reçoivent des avis de joueurs et signalent des incidents de courts. Trois Data Products transforment ces fichiers bruts en tables partagées et en tableaux de bord. Tout est fictif : personnes, clubs, données.</p>
+    </div>
+
+    <div class="pj-stack">
+      <article class="pj-card"><span class="pj-k" style="background:var(--rasp)">DP1</span><h3>Membres et fidélité</h3><p>Dépôt <code>courtloop-dp-membres</code>. Producteur amont : ingère profils et consentements, les pseudonymise, expose <code>dp_club_members</code> en v1 (déjà en service) et en v2 (à livrer).</p><p class="pj-n"><a href="?equipe=cld-membres#o-lots">Ses tickets</a></p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g3)">DP2</span><h3>Réservations et revenus</h3><p>Dépôt <code>courtloop-dp-reservations</code>. Consommateur de la v2 de DP1 : croise les réservations et les niveaux de fidélité dans <code>dp_bookings_loyalty_mart</code>.</p><p class="pj-n"><a href="?equipe=cld-reservations#o-lots">Ses tickets</a></p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g2)">DP3</span><h3>Qualité des courts et incidents</h3><p>Dépôt <code>courtloop-dp-qualite</code>. Transverse : NPS et alertes par club et par semaine, <code>dp_court_nps_alerts</code> en v1 et v2, ventilé par niveau de fidélité.</p><p class="pj-n"><a href="?equipe=cld-qualite#o-lots">Ses tickets</a></p></article>
+      <article class="pj-card"><span class="pj-k" style="background:var(--g4)">Lien</span><h3>Une dépendance entre équipes</h3><p>DP2 et DP3 ont besoin de la v2 de DP1. Ils développent d'abord sur un bouchon de 20 membres au schéma du contrat (<code>dbt/seeds/</code>), puis basculent sur la vraie table quand DP1 la livre.</p></article>
+    </div>
+
+    <div class="pj-grid">
+      <div class="pj-bloc">
+        <h3>La pile locale</h3>
+        <table class="pj-t">
+          <thead><tr><th>Couche</th><th>Sur votre poste</th></tr></thead>
+          <tbody>
+            <tr><td>Provisionnement</td><td>Terraform (fournisseur Docker) : <code>apply</code> le matin, <code>destroy</code> le soir</td></tr>
+            <tr><td>Stockage brut</td><td>S3 local (<code>:9000</code>), bucket <code>landing</code></td></tr>
+            <tr><td>Orchestration</td><td>Airflow 2.10 (<code>:8080</code>) : un DAG par équipe, tâches <code>@task</code> puis <code>dbt build</code></td></tr>
+            <tr><td>Ingestion et confidentialité</td><td>Python et Pandas : contrôle de format, pseudonymisation, chargement <code>raw</code> puis <code>cor</code></td></tr>
+            <tr><td>Entrepôt</td><td>PostgreSQL 16 (<code>:5432</code>) : schémas <code>raw</code>, <code>cor</code>, <code>prs</code>, <code>datamart</code> ; le rôle <code>cld_reader</code> ne lit que <code>datamart</code></td></tr>
+            <tr><td>Transformation et contrats</td><td>dbt-postgres : modèles <code>prs</code> et <code>datamart</code>, versions v1 et v2, contrats imposés</td></tr>
+            <tr><td>Restitution</td><td>Metabase (<code>:3000</code>) sur les tables du schéma <code>datamart</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pj-bloc">
+        <h3>Le dépôt</h3>
+<pre class="pj-arbre"><b>ingestion/</b>     transformations Python (pseudonymisation),
+               testées sans réseau
+<b>dags/</b>          DAG Airflow : landing → raw → cor → dbt
+<b>dbt/</b>           modèles prs et datamart, seeds/
+<b>contracts/</b>     contract_v1.yml (signé), v2 à rédiger
+<b>docs/</b>          intent.md, contracts.md, knowledge.md,
+               operations.md : les quatre registres
+<b>infra/</b>         Terraform de la pile locale
+<b>data/landing/</b>  fichiers bruts fictifs, anomalies voulues
+<b>tests/</b>         pytest, hors ligne
+.gitlab-ci.yml unit, sonarqube, checkmarx-kics, gate-check
+<i>posé par le Nexus</i>
+<b>.nexus/</b>        instantané signé : règles héritées, contexte,
+               gates
+<b>.specify/</b>      Spec Kit : constitution, gabarit de spec,
+               capacité « as-is » du dépôt
+.claude/       commandes /speckit-*, /ticket, /deliver…
+.mcp.json      serveurs nexus-local et nexus (central)</pre>
+      </div>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>Les quatre registres de l'équipe, et qui en est responsable</h3>
+      <table class="pj-t pj-api">
+        <thead><tr><th>Registre</th><th>Ce qu'il dit</th><th>Propriétaire</th></tr></thead>
+        <tbody>
+          <tr><td><code>docs/intent.md</code></td><td>Le quoi : besoin, user stories, critères d'acceptation validés</td><td>Product Owner ; le Data Analyst co-rédige la restitution</td></tr>
+          <tr><td><code>docs/contracts.md</code>, <code>contracts/</code></td><td>Le dû : seuils, assertions métier, contrats v1 et v2</td><td>Data Manager et Data Engineer ; le Data Analyst écrit les assertions</td></tr>
+          <tr><td><code>docs/knowledge.md</code></td><td>Le pourquoi : décisions d'architecture (ADR), incidents de la journée</td><td>Data Engineer</td></tr>
+          <tr><td><code>docs/operations.md</code></td><td>Le comment : runbook du DAG, relance, diagnostic</td><td>Data Engineer ; le Data Manager vérifie</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>Une v1 et une v2 de la table des membres</h3>
+      <table class="pj-t pj-api">
+        <thead><tr><th>Attribut</th><th><code>dp_club_members_v1</code></th><th><code>dp_club_members_v2</code></th></tr></thead>
+        <tbody>
+          <tr><td>Consommateur</td><td>le tableau de bord historique des inscriptions</td><td>DP2 Réservations, DP3 Qualité</td></tr>
+          <tr><td>Clé</td><td><code>member_email_hash</code> (SHA-256)</td><td><code>player_uuid</code>, jamais calculé depuis l'e-mail</td></tr>
+          <tr><td>Niveau</td><td><code>tier_name</code>, texte</td><td><code>tier_code</code> (1 à 4) et <code>club_region</code>, obligatoire</td></tr>
+          <tr><td>Historique</td><td>une ligne par membre, <code>joined_on</code> en texte AAAA/MM/JJ</td><td>SCD Type 2 : <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code></td></tr>
+          <tr><td>Garde-fou</td><td colspan="2">Contrats dbt imposés sur les deux versions à chaque run : une évolution de la v2 qui altère la v1 fait échouer le build.</td></tr>
+        </tbody>
+      </table>
+      <p class="pj-note">DP3 vit la même rupture sur <code>dp_court_nps_alerts</code> : la v1 lève une alerte quand le NPS est négatif, la v2 porte un niveau d'alerte de 0 à 3.</p>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>Les commandes</h3>
+      <table class="pj-t">
+        <tbody>
+          <tr><td><code>uv run --with pytest python -m pytest -q</code></td><td>Les tests du dépôt, hors ligne : ce que lancent les contrôles de code et le job <b>unit</b></td></tr>
+          <tr><td><code>terraform -chdir=infra apply</code></td><td>La pile locale, après l'export des quatre <code>TF_VAR_*</code> (onglet <a href="#p1-install">S'installer</a>)</td></tr>
+          <tr><td><code>terraform -chdir=infra output urls</code></td><td>Les adresses d'Airflow, Metabase, du S3 local et de PostgreSQL</td></tr>
+          <tr><td><code>docker logs cld-&lt;équipe&gt;-airflow</code></td><td>Le mot de passe de l'administrateur Airflow, les erreurs d'import</td></tr>
+          <tr><td><code>terraform -chdir=infra destroy</code></td><td>Le soir : plus rien de préfixé <code>cld-</code> dans <code>docker ps -a</code> ni <code>docker volume ls</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pj-bloc">
+      <h3>La CI d'une merge request</h3>
+      <p class="pj-note"><code>main</code> est protégée : poussez une branche et ouvrez une merge request (<code>/deliver</code> le fait). Le DAG et dbt ne tournent que sur la pile locale, pas en CI.</p>
+      <ol class="pj-ci">
+        <li><b>unit</b><span>pytest et couverture de <code>ingestion/</code></span></li>
+        <li><b>sonarqube</b><span>porte qualité, bloquante</span></li>
+        <li><b>checkmarx-kics</b><span>Terraform, rouge sur un constat HIGH</span></li>
+        <li class="gate"><b>gate-check</b><span>G2 puis G3, par le Nexus : lit la MR, ses approbations et les jobs, n'écrit rien dans GitLab</span></li>
+      </ol>
+      <p class="pj-note">Après une fusion sur <code>main</code>, le job <b>pages</b> publie la vitrine de l'équipe.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== Les lots -->
+<div class="onglet" role="tabpanel" id="o-lots" aria-labelledby="t-lots" hidden>
+<section id="lots" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Tout le Jira CLD · rangé par phase de la journée</span>
+      <h2>Les tickets de votre équipe</h2>
+      <p>Chaque équipe porte son Data Product : ses tickets sont rangés sous la phase où ils se livrent. Choisissez votre équipe, puis un ticket : la page donne ses critères, ce que <code>/ticket</code> signalera, ce qu'il attend, et le parcours, commande par commande, jusqu'à la décision qui suit.</p>
+      <ul class="regles-choix">
+        <li><b>Une phase à la fois.</b> Les tickets d'une phase se mènent ensemble, et la phase finit par sa gate ; à la fin de la phase, l'équipe en retard reçoit le kit.</li>
+        <li><b>Le verdict d'abord.</b> Deux tickets sont prêts (CLD-303, CLD-306), un est non prêt (CLD-207, critères à rédiger) ; les autres sont « à compléter » : <code>/ticket</code> dit quoi.</li>
+        <li><b>Les questions ouvertes se tranchent au central.</b> CLD-106 et CLD-110 pour DP1, CLD-205 et CLD-206 pour DP2.</li>
+        <li><b>Les dépendances se négocient en G2.</b> CLD-202 : DP2 et DP3 développent sur le bouchon de la v2 en attendant DP1.</li>
+      </ul>
+    </div>
+    <div class="catalogue" id="catalogue"></div>
+  </div>
+</section>
+</div>
+
+<!-- ===================================================================== Mon rôle -->
+<div class="onglet" role="tabpanel" id="o-role" aria-labelledby="t-role" hidden>
+<section id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Fiches de rôle</p>
+      <h2>Mon rôle dans l'équipe Data</h2>
+      <p>Chaque équipe réunit quatre rôles. Ce que le Nexus attend du vôtre : où vous travaillez, vos registres, ce que vous faites et décidez à chaque gate, et vos procédures dans le <a href="../context-nexus/guide/">guide Context Nexus</a>. Choisissez votre rôle.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="role-card" role="tabpanel" id="rolePanel"></div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Programme de formations IA Accor, avec Zenika. CourtLoop Data est un scénario fictif de Context Nexus : personnes, clubs, données et tickets sont synthétiques.</div></footer>
+</body>
+</html>
